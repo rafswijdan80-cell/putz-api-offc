@@ -1,98 +1,122 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#ffffff" />
-    <title>Putz Api - Documentation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#ffffff">
+    <title>Putz Api - Interactive Documentation</title>
     <link rel="icon" type="image/jpeg" href="https://app.putzoffc.biz.id/pv86c5uv.jpg">
-    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
     <script>
-        tailwind.config = { theme: { extend: { fontFamily: { 'sans': ['Poppins', 'system-ui', 'sans-serif'] } } } }
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace']
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            200: '#c7d2fe',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        }
     </script>
+    
     <style>
-        ::-webkit-scrollbar { display: none !important; }
-        body { background: #ffffff; color: #4B4B4B; font-family: 'Poppins', sans-serif; font-weight: 400; letter-spacing: -0.2px; overflow: hidden; }
-        .overflow-y-scroll { overflow-y: scroll; -ms-overflow-style: none; scrollbar-width: none; }
-        .status-badge { font-size: 0.7rem; padding: 3px 10px; font-weight: 500; border-radius: 6px; }
-        .status-ready { background: rgba(16,185,129,0.15); color: #047857; border: 1px solid rgba(16,185,129,0.3); }
-        .content-type-badge { font-size: 0.80rem; padding: 3px 8px; background: rgba(51,51,51,0.05); color: #333; font-weight: 500; border-radius: 6px; }
-        .response-media-container { min-height: 200px; display: flex; align-items: center; justify-content: center; width: 100%; overflow: hidden; }
-        .code-block { font-family: 'Poppins', sans-serif; font-weight: 500; background: #f8f9fa; border: 1px solid #e5e7eb; overflow-x: auto; border-radius: 8px; }
-        .slide-up { animation: slideUp 0.5s ease-out; }
-        @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-        .fade-in { animation: fadeIn 0.5s ease-out; }
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        /* Smooth Scrolling */
+        html, body, .smooth-scroll {
+            scroll-behavior: smooth !important;
+        }
+        
+        /* Modern light scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Micro animations */
+        .card-hover {
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.03);
+        }
+        
+        /* Expandable endpoint details */
+        .endpoint-expand {
+            transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease;
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+        }
+        .endpoint-expand.open {
+            max-height: 4000px;
+            opacity: 1;
+        }
+
+        /* Clean loader */
+        .spinner {
+            border: 3px solid #e2e8f0;
+            border-top: 3px solid #4f46e5;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Toast popup */
         .toast {
-            position: fixed; bottom: 30px; right: 30px; background: #ffffff;
-            padding: 14px 20px; font-size: 0.85rem;
-            display: flex; align-items: center; gap: 10px; z-index: 1000;
-            max-width: 350px; transform: translateY(100px); opacity: 0; transition: all 0.5s cubic-bezier(0.68,-0.55,0.27,1.55);
-            border-radius: 10px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        .toast.show { transform: translateY(0); opacity: 1; }
-        .loader { width: 42px; height: 42px; border: 3px solid #e5e7eb; border-top-color: #333; animation: spin 1s linear infinite; border-radius: 50%; }
-        @keyframes spin { to { transform: rotate(360deg); } }
-        input[type="file"] { padding-top: 10px !important; padding-bottom: 10px !important; }
-        input[type="file"]::file-selector-button {
-            margin-right: 8px; padding: 6px 16px; background: #f3f4f6; color: #374151;
-            border: 1px solid #d1d5db; cursor: pointer; border-radius: 8px; font-weight: 500;
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
         }
-        input[type="file"]::file-selector-button:hover { background: #e5e7eb; }
-        select {
-            appearance: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M10.293 3.293L6 7.586 1.707 3.293A1 1 0 00.293 4.707l5 5a1 1 0 001.414 0l5-5a1 1 0 10-1.414-1.414z'/%3E%3C/svg%3E") no-repeat right 0.75rem center/10px;
-            padding-right: 2.5rem !important; border-radius: 8px !important;
-        }
-        .endpoint-expand { transition: all 0.3s ease-in-out; max-height: 0; overflow: hidden; opacity: 0; margin: 0; }
-        .endpoint-expand.open { max-height: 2000px; opacity: 1; margin-top: 20px; }
-        .api-item { transition: all 0.2s ease-in-out; border-radius: 12px; }
-        .api-item:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.05); transform: translateY(-2px); }
-        .sidebar-item { border-radius: 10px; transition: all 0.15s; cursor: pointer; }
-        .sidebar-item.active { background: #f1f5f9; font-weight: 500; }
-        .sidebar-item:hover:not(.active) { background: #f8fafc; }
-        .mobile-sidebar-overlay { display: none; }
-        #mobileMenuToggle:checked ~ .mobile-sidebar-overlay { display: block; }
-        #mobileMenuToggle:checked ~ .fixed-sidebar { transform: translateX(0); }
-        .fixed-sidebar { transform: translateX(-100%); transition: transform 0.3s ease; }
-        @media (min-width: 768px) { .fixed-sidebar { transform: translateX(0); } }
-        .btn-dark-custom { background-color: #333; color: #fff; border: none; border-radius: 8px; padding: 8px 10px; font-weight: 500; font-size: 0.85rem; }
-        .btn-dark-custom:hover { background-color: #222; transform: translateY(-1px); }
-        .form-control-custom { border-radius: 8px; padding: 12px 16px; border: 1px solid #d1d5db; font-size: 0.95rem; }
-        .form-control-custom:focus { outline: 3px solid #333; border-color: #333; }
-        .badge-dark-custom { background-color: #333; color: white; padding: 4px 12px; font-size: 11px; border-radius: 100px; }
-        .api-item-content { padding: 14px 18px; background-color: #F8F9FA; border-radius: 10px; min-height: 76px; height: auto; display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
-        .stat-card { background: #F8F9FA; border-radius: 16px; padding: 1.25rem; border: 1px solid #edf2f7; }
-        .top-bar { display: flex; align-items: center; justify-content: space-between; }
-        .version-badge { background-color: #333; color: white; padding: 0.25rem 0.75rem; font-size: 0.7rem; border-radius: 9999px; }
-        .search-wrapper { margin-bottom: 1.5rem; }
-        .dashboard-title { font-size: 1.5rem; font-weight: 500; color: #1e293b; }
-        .dashboard-stat-label { font-weight: 500; font-size: 0.85rem; color: #64748b; }
-        .dashboard-stat-value { font-size: 1rem; font-weight: 500; color: #0f172a; }
-        .popular-item-title { font-weight: 500; color: #0f172a; }
-        .popular-item-method { font-size: 0.7rem; background-color: #e2e8f0; padding: 2px 8px; border-radius: 12px; }
-        /* Navbar title style */
-        .navbar-title { font-size: 1.2rem; font-weight: 500; color: #1e293b; }
-        /* Profile avatar */
-        .profile-avatar { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid #e2e8f0; cursor: pointer; }
-        /* Information card style */
-        .info-card { background: #f0f9ff; border-left: 4px solid #3b82f6; border-radius: 12px; padding: 1rem; }
 
-        /* ==================== MUSIC PLAYER STYLES ==================== */
-        .eq-container { display: inline-flex; align-items: flex-end; gap: 2.5px; height: 14px; }
-        .eq-bar { width: 3px; background-color: #9333ea; border-radius: 2px; height: 4px; }
-        .eq-playing .eq-bar:nth-child(1) { animation: eqAnim1 0.75s ease-in-out infinite; }
-        .eq-playing .eq-bar:nth-child(2) { animation: eqAnim2 0.65s ease-in-out infinite; }
-        .eq-playing .eq-bar:nth-child(3) { animation: eqAnim3 0.85s ease-in-out infinite; }
-        @keyframes eqAnim1 { 0%, 100% { height: 4px; } 50% { height: 14px; } }
-        @keyframes eqAnim2 { 0%, 100% { height: 13px; } 50% { height: 4px; } }
-        @keyframes eqAnim3 { 0%, 100% { height: 5px; } 50% { height: 13px; } }
-
+        /* Range Slider Styling */
         .music-range-slider {
             -webkit-appearance: none;
             appearance: none;
@@ -102,7 +126,6 @@
             border-radius: 9999px;
             outline: none;
             cursor: pointer;
-            transition: background 0.2s;
         }
         .music-range-slider::-webkit-slider-thumb {
             -webkit-appearance: none;
@@ -110,120 +133,226 @@
             width: 14px;
             height: 14px;
             border-radius: 50%;
-            background: #9333ea;
+            background: #4f46e5;
             cursor: pointer;
             border: 2px solid #ffffff;
-            box-shadow: 0 1px 4px rgba(0,0,0,0.25);
-            transition: transform 0.15s;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+            transition: transform 0.15s ease;
         }
         .music-range-slider::-webkit-slider-thumb:hover {
-            transform: scale(1.3);
-        }
-        .music-range-slider::-moz-range-thumb {
-            width: 14px;
-            height: 14px;
-            border-radius: 50%;
-            background: #9333ea;
-            cursor: pointer;
-            border: 2px solid #ffffff;
-            box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+            transform: scale(1.25);
         }
 
-        .mini-player-bar {
-            box-shadow: 0 -4px 20px rgba(0,0,0,0.12);
-            transform: translateY(120%);
-            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        /* Equalizer Animation */
+        .eq-bar {
+            width: 3px;
+            border-radius: 2px;
+            background-color: #4f46e5;
         }
-        .mini-player-bar.active {
-            transform: translateY(0);
+        .eq-playing .eq-bar:nth-child(1) { animation: eqAnim1 0.75s ease-in-out infinite; }
+        .eq-playing .eq-bar:nth-child(2) { animation: eqAnim2 0.65s ease-in-out infinite; }
+        .eq-playing .eq-bar:nth-child(3) { animation: eqAnim3 0.85s ease-in-out infinite; }
+        @keyframes eqAnim1 { 0%, 100% { height: 4px; } 50% { height: 16px; } }
+        @keyframes eqAnim2 { 0%, 100% { height: 14px; } 50% { height: 5px; } }
+        @keyframes eqAnim3 { 0%, 100% { height: 6px; } 50% { height: 15px; } }
+
+        /* Floating Nav Buttons */
+        .float-nav-btn {
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        .track-row-hover:hover {
-            background-color: #faf5ff;
-        }
-        .track-row-active {
-            background-color: #f3e8ff !important;
-            border-color: #d8b4fe !important;
+        .float-nav-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 6px 20px rgba(79, 70, 229, 0.25);
         }
     </style>
 </head>
-<body class="antialiased">
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-100 selection:text-brand-900 min-h-screen flex flex-col">
 
-    <!-- loading screen -->
-    <div id="loadingScreen" class="fixed inset-0 bg-white flex flex-col items-center justify-center z-50 transition-opacity duration-500">
-        <div class="loader mx-auto mb-4"></div>
-        <p class="text-gray-600 font-medium">loading interface ...</p>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="fixed inset-0 bg-white z-50 flex flex-col items-center justify-center transition-opacity duration-300">
+        <div class="spinner mb-4"></div>
+        <p class="text-sm font-semibold text-slate-700 tracking-wide">Memuat Putz API Documentation...</p>
+        <span class="text-xs text-slate-400 mt-1">Menyiapkan 200+ REST Endpoints</span>
     </div>
 
-    <!-- main flex container (sidebar + content) -->
-    <div class="w-screen h-screen flex flex-row overflow-hidden bg-white">
+    <!-- App Container -->
+    <div class="flex h-screen overflow-hidden bg-slate-50">
+        
+        <!-- Mobile Sidebar Backdrop -->
+        <div id="mobileBackdrop" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-40 hidden md:hidden transition-opacity" onclick="toggleMobileSidebar(false)"></div>
 
-        <!-- hidden checkbox for mobile sidebar toggle -->
-        <input type="checkbox" id="mobileMenuToggle" class="hidden" />
-
-        <!-- sidebar (fixed on mobile, relative on md+) -->
-        <div class="fixed-sidebar fixed md:relative z-40 w-64 md:w-72 h-full bg-white border-r border-gray-200 p-5 overflow-y-scroll flex flex-col">
-            <!-- logo / header -->
-            <h1 class="text-xl justify-center font-medium text-gray-800 border-b border-gray-200 mt-2 py-5 mb-8 flex items-center gap-3">
-                <img src="https://app.putzoffc.biz.id/pv86c5uv.jpg" alt="Putz API Logo" class="w-8 h-8 rounded-full object-cover shadow-sm">
-                <span id="sidebarTitle">Putz Api</span>
-            </h1>
-
-            <!-- category list + dashboard link -->
-            <div class="flex-1">
-                <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Menu</p>
-                <ul id="sidebarCategoryList" class="space-y-1">
-                    <!-- Dashboard + categories injected by js -->
-                </ul>
-            </div>
-        </div>
-
-        <!-- overlay for mobile (click to close) -->
-        <label for="mobileMenuToggle" class="mobile-sidebar-overlay fixed inset-0 bg-black/30 z-30 md:hidden"></label>
-
-        <!-- main content area (scrollable) -->
-        <div class="flex-1 w-full overflow-y-scroll bg-white">
-            <!-- top navbar: left side (hamburger + title), right side (profile avatar) -->
-            <div class="sticky top-0 z-20 bg-white/80 backdrop-blur-sm border-b border-gray-100 px-5 py-3 flex items-center justify-between">
-                <div class="flex items-center">
-                    <label for="mobileMenuToggle" class="md:hidden text-xl cursor-pointer text-gray-700 mr-3">
-                        <i class="fas fa-bars"></i>
-                    </label>
-                    <h2 id="pageTitle" class="navbar-title">Dashboard</h2>
+        <!-- Sidebar Navigation (Light, Clean, High Contrast) -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 bg-white border-r border-slate-200/90 flex flex-col transform -translate-x-full md:translate-x-0 md:static transition-transform duration-300 ease-in-out shadow-lg md:shadow-none">
+            
+            <!-- Sidebar Header -->
+            <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="relative">
+                        <img src="https://app.putzoffc.biz.id/pv86c5uv.jpg" alt="Putz API" class="w-10 h-10 rounded-xl object-cover ring-2 ring-slate-100 shadow-sm">
+                        <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-500 border-2 border-white rounded-full"></span>
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-base text-slate-900 leading-tight" id="sidebarBrandName">Putz Api</h1>
+                        <div class="flex items-center gap-1.5 mt-0.5">
+                            <span class="text-[10px] font-semibold uppercase tracking-wider bg-emerald-50 text-emerald-700 px-1.5 py-0.5 rounded border border-emerald-200/60">v2.0 Online</span>
+                        </div>
+                    </div>
                 </div>
-                <!-- profile picture (from URL) - wrapped in anchor with developer contact -->
-                <a id="profileLink" href="https://t.me/putzpay" target="_blank" rel="noopener noreferrer">
-                    <img src="https://app.putzoffc.biz.id/pv86c5uv.jpg" alt="Profile" class="profile-avatar">
-                </a>
+                <button type="button" class="md:hidden text-slate-400 hover:text-slate-700 p-1.5 rounded-lg hover:bg-slate-100" onclick="toggleMobileSidebar(false)">
+                    <i class="fas fa-times text-base"></i>
+                </button>
             </div>
 
-            <!-- main content padding -->
-            <div class="p-5 md:p-8" id="mainContentArea">
-                <!-- dynamic content (dashboard or api list) goes here -->
-                <div id="dynamicContent"></div>
+            <!-- Category Search Filter -->
+            <div class="px-4 pt-3 pb-2">
+                <div class="relative">
+                    <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                    <input type="text" id="sidebarFilterInput" placeholder="Cari kategori..." 
+                           class="w-full pl-8 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all"
+                           oninput="filterSidebarCategories(this.value)">
+                </div>
+            </div>
 
-                <!-- footer (static) -->
-                <footer class="pt-10 mt-8 border-t border-gray-200">
-                    <p id="wm" class="text-gray-500 text-sm text-center md:text-left">© 2026 PutzOfficial. All rights reserved.</p>
+            <!-- Navigation Links List -->
+            <div class="flex-1 overflow-y-auto px-3 py-2 space-y-1 smooth-scroll" id="sidebarNavList">
+                <!-- Injected via JavaScript -->
+            </div>
+
+            <!-- Sidebar Footer Status -->
+            <div class="p-4 border-t border-slate-100 bg-slate-50/50">
+                <div class="flex items-center justify-between text-xs text-slate-600 mb-2">
+                    <span class="font-medium flex items-center gap-1.5 text-slate-700">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Server Ready
+                    </span>
+                    <span class="font-mono text-[11px] bg-slate-200/70 text-slate-700 px-1.5 py-0.5 rounded" id="totalEndpointsCountBadge">204 APIs</span>
+                </div>
+                <div class="flex items-center gap-2 pt-2 border-t border-slate-200/60">
+                    <a href="https://t.me/putzpay" target="_blank" rel="noopener noreferrer" 
+                       class="flex-1 py-1.5 px-2.5 text-center text-xs font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-lg transition-all flex items-center justify-center gap-1.5 shadow-xs">
+                        <i class="fab fa-telegram text-sky-500"></i> Telegram
+                    </a>
+                    <a href="/gomerch" 
+                       class="py-1.5 px-2.5 text-center text-xs font-semibold bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200/80 rounded-lg transition-all flex items-center justify-center gap-1.5" title="GoMerchant Portal">
+                        <i class="fas fa-store text-brand-600"></i> GoMerch
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="flex-1 flex flex-col h-screen overflow-hidden bg-slate-50">
+            
+            <!-- Modern Top Navigation Bar -->
+            <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3 min-w-0">
+                    <button type="button" onclick="toggleMobileSidebar(true)" class="md:hidden w-9 h-9 flex items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 active:scale-95 transition-all">
+                        <i class="fas fa-bars text-sm"></i>
+                    </button>
+                    <div class="min-w-0">
+                        <h2 id="topBarTitle" class="font-bold text-base sm:text-lg text-slate-900 truncate">Dashboard Overview</h2>
+                        <p class="text-[11px] text-slate-500 hidden sm:block truncate" id="topBarSubtitle">Dokumentasi REST API interaktif dan terintegrasi</p>
+                    </div>
+                </div>
+
+                <!-- Global Endpoint Search Bar -->
+                <div class="flex-1 max-w-md hidden sm:block">
+                    <div class="relative">
+                        <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                        <input type="text" id="globalSearchInput" placeholder="Cari endpoint (contoh: tiktok, gpt, qris)..." 
+                               class="w-full pl-9 pr-8 py-2 text-xs bg-slate-100/70 border border-slate-200/80 rounded-xl text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all"
+                               oninput="handleGlobalSearch(this.value)">
+                        <button type="button" id="clearSearchBtn" onclick="clearGlobalSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs p-1">
+                            <i class="fas fa-times-circle"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Quick Links & Profile -->
+                <div class="flex items-center gap-2 flex-shrink-0">
+                    <button type="button" onclick="smoothScrollToTop()" class="hidden lg:flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition-all" title="Scroll Ke Atas">
+                        <i class="fas fa-arrow-up text-[10px]"></i> Ke Atas
+                    </button>
+                    <button type="button" onclick="smoothScrollToBottom()" class="hidden lg:flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition-all" title="Scroll Ke Bawah">
+                        <i class="fas fa-arrow-down text-[10px]"></i> Ke Bawah
+                    </button>
+                    <a id="headerContactLink" href="https://t.me/putzpay" target="_blank" rel="noopener noreferrer" 
+                       class="flex items-center gap-2 pl-2 pr-3 py-1 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-full transition-all group">
+                        <img src="https://app.putzoffc.biz.id/pv86c5uv.jpg" alt="Developer" class="w-6 h-6 rounded-full object-cover">
+                        <span class="text-xs font-medium text-slate-700 group-hover:text-brand-600">PutzOfficial</span>
+                    </a>
+                </div>
+            </header>
+
+            <!-- Mobile Search Bar (Visible only on small screens) -->
+            <div class="sm:hidden px-4 pt-3 pb-1 bg-white border-b border-slate-100" id="mobileSearchContainer">
+                <div class="relative">
+                    <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                    <input type="text" id="mobileSearchInput" placeholder="Cari endpoint..." 
+                           class="w-full pl-8 pr-8 py-2 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500"
+                           oninput="handleGlobalSearch(this.value)">
+                </div>
+            </div>
+
+            <!-- Category Pills Quick Bar -->
+            <div class="bg-white/80 backdrop-blur-xs border-b border-slate-200/60 px-4 sm:px-6 py-2 overflow-x-auto whitespace-nowrap flex items-center gap-1.5 text-xs smooth-scroll" id="quickCategoryPills">
+                <!-- Injected via JavaScript -->
+            </div>
+
+            <!-- Scrollable Content Viewport with Smooth Scroll -->
+            <main id="mainScrollContainer" class="flex-1 overflow-y-auto px-4 sm:px-6 lg:px-8 py-6 smooth-scroll relative">
+                
+                <!-- Dynamic Content (Dashboard or Endpoints List) -->
+                <div id="dynamicContentArea" class="max-w-7xl mx-auto space-y-6">
+                    <!-- Injected dynamically -->
+                </div>
+
+                <!-- Footer -->
+                <footer class="max-w-7xl mx-auto mt-16 pt-6 pb-12 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        <span id="footerCopyright">© 2026 PutzOfficial. All rights reserved.</span>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <a href="https://t.me/putzpay" target="_blank" class="hover:text-brand-600 transition-colors">Telegram Support</a>
+                        <span>•</span>
+                        <a href="https://github.com" target="_blank" class="hover:text-brand-600 transition-colors">GitHub Repository</a>
+                        <span>•</span>
+                        <a href="/settings" target="_blank" class="hover:text-brand-600 transition-colors">Raw Settings JSON</a>
+                    </div>
                 </footer>
-            </div>
+            </main>
         </div>
     </div>
 
-    <!-- ==================== STICKY MINI MUSIC PLAYER ==================== -->
-    <div id="stickyMiniPlayer" class="mini-player-bar fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-purple-200 flex flex-col">
-        <!-- Live Top Scrubber Bar -->
-        <div class="relative w-full h-1.5 bg-gray-200 cursor-pointer group" id="miniPlayerScrubberContainer" onclick="MusicPlayer.handleMiniBarClick(event)" title="Klik untuk geser waktu">
-            <div id="miniPlayerProgress" class="h-full bg-purple-600 rounded-r-full pointer-events-none" style="width: 0%;"></div>
+    <!-- ==================== FLOATING QUICK SCROLL CONTROLS (SMOOTH SCROLL) ==================== -->
+    <div class="fixed bottom-20 sm:bottom-6 right-5 z-40 flex flex-col gap-2">
+        <button type="button" onclick="smoothScrollToTop()" 
+                class="float-nav-btn w-10 h-10 rounded-xl bg-white border border-slate-200/90 text-slate-700 hover:text-brand-600 hover:bg-brand-50 flex items-center justify-center active:scale-95 transition-all shadow-md"
+                title="Scroll Ke Paling Atas (Smooth Scroll)">
+            <i class="fas fa-chevron-up text-sm"></i>
+        </button>
+        <button type="button" onclick="smoothScrollToBottom()" 
+                class="float-nav-btn w-10 h-10 rounded-xl bg-white border border-slate-200/90 text-slate-700 hover:text-brand-600 hover:bg-brand-50 flex items-center justify-center active:scale-95 transition-all shadow-md"
+                title="Scroll Ke Paling Bawah (Smooth Scroll)">
+            <i class="fas fa-chevron-down text-sm"></i>
+        </button>
+    </div>
+
+    <!-- ==================== STICKY MINI MUSIC PLAYER (LIGHT & MODERN) ==================== -->
+    <div id="stickyMiniPlayer" class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 flex flex-col shadow-xl transform translate-y-full transition-transform duration-300">
+        <!-- Live Scrubber -->
+        <div class="relative w-full h-1.5 bg-slate-100 cursor-pointer group" id="miniPlayerScrubberContainer" onclick="MusicPlayer.handleMiniBarClick(event)" title="Geser durasi audio">
+            <div id="miniPlayerProgress" class="h-full bg-brand-600 rounded-r-full pointer-events-none transition-all" style="width: 0%;"></div>
         </div>
 
-        <!-- Controls Container -->
-        <div class="px-4 py-2.5 md:px-6 md:py-3 flex items-center justify-between gap-3 max-w-7xl mx-auto w-full">
-            <!-- Left: Track info & Thumbnail -->
-            <div class="flex items-center gap-3 min-w-0 max-w-[45%] sm:max-w-[35%] md:max-w-[30%]">
-                <div class="relative w-11 h-11 md:w-12 md:h-12 flex-shrink-0 rounded-lg overflow-hidden bg-gray-100 border border-gray-200 shadow-sm">
+        <div class="px-4 py-2.5 sm:px-6 flex items-center justify-between gap-3 max-w-7xl mx-auto w-full">
+            <!-- Left Track Info -->
+            <div class="flex items-center gap-3 min-w-0 max-w-[45%] sm:max-w-[35%]">
+                <div class="relative w-11 h-11 rounded-lg overflow-hidden bg-slate-100 border border-slate-200 shadow-xs flex-shrink-0">
                     <img id="miniPlayerCover" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=100&auto=format&fit=crop&q=60" alt="Cover" class="w-full h-full object-cover">
-                    <div id="miniPlayerEq" class="absolute inset-0 bg-black/40 flex items-center justify-center hidden">
-                        <div class="eq-container eq-playing">
+                    <div id="miniPlayerEq" class="absolute inset-0 bg-slate-900/40 flex items-center justify-center hidden">
+                        <div class="flex items-end gap-0.5 h-3 eq-playing">
                             <div class="eq-bar bg-white"></div>
                             <div class="eq-bar bg-white"></div>
                             <div class="eq-bar bg-white"></div>
@@ -231,152 +360,184 @@
                     </div>
                 </div>
                 <div class="min-w-0">
-                    <h6 id="miniPlayerTitle" class="text-sm font-semibold text-gray-900 truncate">Song Title</h6>
-                    <p id="miniPlayerArtist" class="text-xs text-gray-500 truncate">Artist Name</p>
+                    <h6 id="miniPlayerTitle" class="text-xs sm:text-sm font-bold text-slate-900 truncate">Song Title</h6>
+                    <p id="miniPlayerArtist" class="text-[11px] text-slate-500 truncate">Artist Name</p>
                 </div>
             </div>
 
-            <!-- Center: Controls & Time -->
-            <div class="flex flex-col items-center gap-0.5">
-                <div class="flex items-center gap-1 sm:gap-3 md:gap-4">
-                    <button type="button" onclick="MusicPlayer.prev()" class="w-9 h-9 flex items-center justify-center text-gray-600 hover:text-purple-700 active:scale-95 transition-transform" title="Lagu Sebelumnya (Previous)">
-                        <i class="fas fa-backward-step text-base"></i>
+            <!-- Center Controls -->
+            <div class="flex flex-col items-center">
+                <div class="flex items-center gap-2 sm:gap-4">
+                    <button type="button" onclick="MusicPlayer.prev()" class="w-8 h-8 flex items-center justify-center text-slate-600 hover:text-brand-600 active:scale-95 transition-transform" title="Sebelumnya">
+                        <i class="fas fa-backward-step text-sm"></i>
                     </button>
-                    <button type="button" id="miniPlayPauseBtn" onclick="MusicPlayer.togglePlay()" class="w-10 h-10 md:w-11 md:h-11 rounded-full bg-purple-600 hover:bg-purple-700 text-white flex items-center justify-center shadow-md active:scale-95 transition-all" title="Putar / Jeda (Play / Pause)">
-                        <i class="fas fa-play text-sm ml-0.5" id="miniPlayPauseIcon"></i>
+                    <button type="button" id="miniPlayPauseBtn" onclick="MusicPlayer.togglePlay()" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-brand-600 hover:bg-brand-700 text-white flex items-center justify-center shadow-md active:scale-95 transition-all" title="Play/Pause">
+                        <i class="fas fa-play text-xs ml-0.5" id="miniPlayPauseIcon"></i>
                     </button>
-                    <button type="button" onclick="MusicPlayer.next()" class="w-9 h-9 flex items-center justify-center text-gray-600 hover:text-purple-700 active:scale-95 transition-transform" title="Lagu Berikutnya (Next)">
-                        <i class="fas fa-forward-step text-base"></i>
+                    <button type="button" onclick="MusicPlayer.next()" class="w-8 h-8 flex items-center justify-center text-slate-600 hover:text-brand-600 active:scale-95 transition-transform" title="Berikutnya">
+                        <i class="fas fa-forward-step text-sm"></i>
                     </button>
                 </div>
-                <div class="text-[11px] font-medium text-gray-500 hidden sm:block">
+                <div class="text-[10px] font-mono text-slate-400 hidden sm:block mt-0.5">
                     <span id="miniCurrentTime">00:00</span> / <span id="miniDuration">00:30</span>
                 </div>
             </div>
 
-            <!-- Right: Volume, Queue & Dismiss -->
-            <div class="flex items-center gap-2 md:gap-4">
-                <!-- Volume Controls (Desktop & Tablet) -->
+            <!-- Right Volume & Actions -->
+            <div class="flex items-center gap-2 sm:gap-3">
                 <div class="hidden md:flex items-center gap-2">
-                    <button type="button" onclick="MusicPlayer.toggleMute()" class="text-gray-600 hover:text-purple-700 text-sm">
+                    <button type="button" onclick="MusicPlayer.toggleMute()" class="text-slate-500 hover:text-brand-600 text-xs">
                         <i id="miniVolumeIcon" class="fas fa-volume-high"></i>
                     </button>
                     <input type="range" id="miniVolumeSlider" min="0" max="1" step="0.01" value="0.8" oninput="MusicPlayer.setVolume(parseFloat(this.value))" class="music-range-slider w-20">
                 </div>
-                <!-- Queue / Playlist Button -->
-                <button type="button" id="miniQueueBtn" onclick="MusicPlayer.toggleQueueDrawer()" class="relative w-9 h-9 flex items-center justify-center text-gray-600 hover:text-purple-700 rounded-lg hover:bg-purple-50 transition-colors" title="Lihat Daftar Putar">
-                    <i class="fas fa-list-ul text-sm"></i>
-                    <span id="miniQueueBadge" class="absolute -top-1 -right-1 bg-purple-600 text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">1</span>
+                <button type="button" onclick="MusicPlayer.toggleQueueDrawer()" class="relative w-8 h-8 flex items-center justify-center text-slate-600 hover:text-brand-600 rounded-lg hover:bg-slate-100 transition-colors" title="Playlist Queue">
+                    <i class="fas fa-list-ul text-xs"></i>
+                    <span id="miniQueueBadge" class="absolute -top-1 -right-1 bg-brand-600 text-white text-[9px] w-4 h-4 rounded-full flex items-center justify-center font-bold">1</span>
                 </button>
-                <!-- Dismiss Player Button -->
-                <button type="button" onclick="MusicPlayer.closeMiniPlayer()" class="w-8 h-8 flex items-center justify-center text-gray-400 hover:text-gray-700 rounded-lg transition-colors" title="Sembunyikan Player">
-                    <i class="fas fa-times text-sm"></i>
+                <button type="button" onclick="MusicPlayer.closeMiniPlayer()" class="w-7 h-7 flex items-center justify-center text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-100 transition-colors" title="Tutup Player">
+                    <i class="fas fa-times text-xs"></i>
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- ==================== QUEUE / PLAYLIST MODAL ==================== -->
-    <div id="musicQueueDrawer" class="fixed inset-0 bg-black/40 z-50 hidden transition-opacity flex justify-end" onclick="if(event.target===this)MusicPlayer.toggleQueueDrawer(false)">
-        <div class="w-full max-w-md bg-white h-full shadow-2xl flex flex-col slide-up">
-            <div class="p-4 border-b border-gray-200 flex items-center justify-between">
+    <!-- Music Queue Drawer Modal -->
+    <div id="musicQueueDrawer" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-50 hidden transition-opacity flex justify-end" onclick="if(event.target===this)MusicPlayer.toggleQueueDrawer(false)">
+        <div class="w-full max-w-md bg-white h-full shadow-2xl flex flex-col transform transition-transform duration-300">
+            <div class="p-4 border-b border-slate-200 flex items-center justify-between">
                 <div class="flex items-center gap-2">
-                    <i class="fas fa-music text-purple-600"></i>
-                    <h5 class="font-semibold text-gray-900 text-base">Daftar Putar Musik</h5>
-                    <span id="queueDrawerCount" class="text-xs bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full font-medium">0 Lagu</span>
+                    <i class="fas fa-music text-brand-600 text-sm"></i>
+                    <h5 class="font-bold text-slate-900 text-sm">Daftar Putar Musik</h5>
+                    <span id="queueDrawerCount" class="text-[11px] bg-brand-50 text-brand-700 px-2 py-0.5 rounded-full font-semibold">0 Lagu</span>
                 </div>
-                <button type="button" onclick="MusicPlayer.toggleQueueDrawer(false)" class="w-8 h-8 rounded-lg hover:bg-gray-100 flex items-center justify-center text-gray-500">
-                    <i class="fas fa-times"></i>
+                <button type="button" onclick="MusicPlayer.toggleQueueDrawer(false)" class="w-7 h-7 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-500">
+                    <i class="fas fa-times text-xs"></i>
                 </button>
             </div>
-            <div id="queueDrawerList" class="flex-1 overflow-y-auto p-4 space-y-2">
-                <!-- Queue items injected here -->
+            <div id="queueDrawerList" class="flex-1 overflow-y-auto p-3 space-y-1.5 smooth-scroll">
+                <!-- Injected via JavaScript -->
             </div>
         </div>
     </div>
 
-    <!-- toast container -->
-    <div id="toastContainer"></div>
+    <!-- Toast Notifications Container -->
+    <div id="toastContainer" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 pointer-events-none"></div>
 
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
     <script>
-        // ---------- global variables from original script ----------
+        // Core State
         let settings = {};
-        let allApiItems = [];
         let originalCategories = [];
-        let activeCategoryFilter = ''; // will hold current category (or 'all' / 'dashboard')
-        
+        let allApiItems = [];
+        let currentView = 'dashboard'; // 'dashboard', 'all', or category slug/name
+        let searchQuery = '';
+
+        // Category Icon Dictionary
         const categoryIcons = {
-            'Downloader': 'fas fa-download', 'Imagecreator': 'fas fa-image', 'Openai': 'fas fa-robot', 'Random': 'fas fa-random',
-            'Search': 'fas fa-search', 'Stalker': 'fas fa-user-secret', 'Tools': 'fas fa-tools', 'Orderkuota': 'fas fa-sim-card',
-            'Game': 'fas fa-gamepad', 'Text & Quotes': 'fas fa-quote-left', 'Calculator': 'fas fa-calculator', 'Developer Tools': 'fas fa-code',
-            'Information': 'fas fa-info-circle', 'Islamic': 'fas fa-mosque', 'Primbon': 'fas fa-star-and-crescent', 'TempMail': 'fas fa-envelope-open-text',
-            'AI Tools': 'fas fa-brain', 'Entertainment': 'fas fa-gamepad', 'Utilities': 'fas fa-cogs', 'Social Media': 'fas fa-share-alt',
-            'Canvas': 'fas fa-paint-brush', 'Alight Motion': 'fas fa-video', 'Gopay Merchant': 'fas fa-store', 'Music': 'fas fa-music',
-            'Anime Streaming': 'fas fa-tv', 'Anime': 'fas fa-play'
-        };
-        
-        const categoryColors = {
-            'Downloader': 'bg-blue-100 text-blue-700 border-blue-200', 'Imagecreator': 'bg-purple-100 text-purple-700 border-purple-200',
-            'Openai': 'bg-emerald-100 text-emerald-700 border-emerald-200', 'Random': 'bg-amber-100 text-amber-700 border-amber-200',
-            'Search': 'bg-cyan-100 text-cyan-700 border-cyan-200', 'Stalker': 'bg-red-100 text-red-700 border-red-200',
-            'Tools': 'bg-gray-100 text-gray-700 border-gray-200', 'Orderkuota': 'bg-green-100 text-green-700 border-green-200',
-            'Game': 'bg-pink-100 text-pink-700 border-pink-200', 'Text & Quotes': 'bg-indigo-100 text-indigo-700 border-indigo-200',
-            'Calculator': 'bg-teal-100 text-teal-700 border-teal-200', 'Developer Tools': 'bg-sky-100 text-sky-700 border-sky-200',
-            'Information': 'bg-yellow-100 text-yellow-700 border-yellow-200', 'Islamic': 'bg-emerald-100 text-emerald-700 border-emerald-200',
-            'Primbon': 'bg-amber-100 text-amber-700 border-amber-200', 'TempMail': 'bg-cyan-100 text-cyan-700 border-cyan-200',
-            'AI Tools': 'bg-indigo-100 text-indigo-700 border-indigo-200', 'Entertainment': 'bg-pink-100 text-pink-700 border-pink-200',
-            'Utilities': 'bg-orange-100 text-orange-700 border-orange-200', 'Social Media': 'bg-teal-100 text-teal-700 border-teal-200',
-            'Canvas': 'bg-blue-100 text-blue-700 border-blue-200', 'Alight Motion': 'bg-emerald-100 text-emerald-700 border-emerald-200',
-            'Gopay Merchant': 'bg-emerald-100 text-emerald-700 border-emerald-200', 'Music': 'bg-fuchsia-100 text-fuchsia-700 border-fuchsia-200',
-            'Anime Streaming': 'bg-rose-100 text-rose-700 border-rose-200', 'Anime': 'bg-violet-100 text-violet-700 border-violet-200'
+            'Downloader': 'fas fa-cloud-arrow-down', 
+            'Imagecreator': 'fas fa-wand-magic-sparkles', 
+            'Openai': 'fas fa-brain', 
+            'Random': 'fas fa-shuffle',
+            'Search': 'fas fa-magnifying-glass', 
+            'Stalker': 'fas fa-user-shield', 
+            'Tools': 'fas fa-toolbox', 
+            'Orderkuota': 'fas fa-mobile-screen',
+            'Game': 'fas fa-gamepad', 
+            'Text & Quotes': 'fas fa-quote-right', 
+            'Calculator': 'fas fa-calculator', 
+            'Developer Tools': 'fas fa-code',
+            'Information': 'fas fa-circle-info', 
+            'Islamic': 'fas fa-mosque', 
+            'Primbon': 'fas fa-star-and-crescent', 
+            'TempMail': 'fas fa-envelope-open-text',
+            'AI Tools': 'fas fa-robot', 
+            'Entertainment': 'fas fa-film', 
+            'Utilities': 'fas fa-sliders', 
+            'Social Media': 'fas fa-share-nodes',
+            'Canvas': 'fas fa-palette', 
+            'Alight Motion': 'fas fa-video', 
+            'Gopay Merchant': 'fas fa-store', 
+            'Music': 'fas fa-music',
+            'Anime Streaming': 'fas fa-tv', 
+            'Anime': 'fas fa-play'
         };
 
-        // ---------- state for sidebar layout ----------
-        let currentView = 'dashboard'; // 'dashboard', 'all', or category name
+        // Method Styling Helper (Pure Light Mode)
+        function getMethodBadge(method) {
+            const m = (method || 'GET').toUpperCase();
+            if (m === 'GET') {
+                return `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold font-mono bg-emerald-50 text-emerald-700 border border-emerald-200">GET</span>`;
+            } else if (m === 'POST') {
+                return `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold font-mono bg-blue-50 text-blue-700 border border-blue-200">POST</span>`;
+            } else if (m === 'PUT') {
+                return `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold font-mono bg-amber-50 text-amber-700 border border-amber-200">PUT</span>`;
+            } else if (m === 'DELETE') {
+                return `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold font-mono bg-rose-50 text-rose-700 border border-rose-200">DELETE</span>`;
+            }
+            return `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold font-mono bg-slate-100 text-slate-700 border border-slate-200">${m}</span>`;
+        }
 
-        // ---------- initialization ----------
-        document.addEventListener('DOMContentLoaded', function() {
-            initializeApp();
+        // ==================== APP INITIALIZATION ====================
+        document.addEventListener('DOMContentLoaded', async () => {
+            await initializeApp();
+            initClientStats();
         });
 
         async function initializeApp() {
             try {
-                settings = await loadSettings();
+                const resp = await fetch('/settings').catch(() => null);
+                if (resp && resp.ok) {
+                    settings = await resp.json();
+                } else {
+                    settings = getDefaultSettings();
+                }
+
+                if (settings.categories && settings.categories.length) {
+                    originalCategories = JSON.parse(JSON.stringify(settings.categories));
+                } else {
+                    originalCategories = getDemoCategories();
+                }
+
+                // Flatten all items with category reference
+                allApiItems = [];
+                originalCategories.forEach(cat => {
+                    (cat.items || []).forEach(item => {
+                        allApiItems.push({ ...item, category: cat.name });
+                    });
+                });
+
+                // Update Total Count Badges
+                const totalCountEl = document.getElementById('totalEndpointsCountBadge');
+                if (totalCountEl) totalCountEl.textContent = `${allApiItems.length} APIs`;
+
                 setupUI();
-                await loadAPIData(); // populates originalCategories & allApiItems
-                restoreState();       // from localStorage
-                buildSidebarMenu();   // uses currentView to set active
-                render();             // render current view
-                attachEventListeners();
-            } catch (error) {
-                console.error('Init error, using fallback', error);
-                settings = getDefaultSettings();
-                setupUI();
-                originalCategories = getDemoCategories();
-                allApiItems = flattenItems(originalCategories);
-                buildSidebarMenu();
-                render();
-                attachEventListeners();
+                buildSidebarNav();
+                buildQuickPills();
+                renderView();
+
+            } catch (err) {
+                console.error('Initialization error:', err);
+                renderDashboard();
             } finally {
-                setTimeout(() => {
-                    document.getElementById('loadingScreen').style.opacity = '0';
-                    setTimeout(() => document.getElementById('loadingScreen').style.display = 'none', 400);
-                }, 400);
+                const loader = document.getElementById('loadingScreen');
+                if (loader) {
+                    loader.style.opacity = '0';
+                    setTimeout(() => loader.style.display = 'none', 300);
+                }
             }
         }
 
-        function flattenItems(cats) {
-            let arr = [];
-            cats.forEach(c => (c.items || []).forEach(i => arr.push({...i, category: c.name})));
-            return arr;
-        }
-
-        async function loadSettings() {
-            try {
-                const resp = await fetch('/settings').catch(() => null);
-                if (resp && resp.ok) return resp.json();
-            } catch (e) {}
-            return getDefaultSettings();
+        function setupUI() {
+            if (settings.name) {
+                document.getElementById('sidebarBrandName').innerText = settings.name;
+                document.title = `${settings.name} - Interactive Documentation`;
+            }
+            if (settings.creator) {
+                document.getElementById('footerCopyright').innerText = `© 2026 ${settings.creator}. All rights reserved.`;
+            }
+            const contact = settings.linkWhatsapp || settings.linkChannel || 'https://t.me/putzpay';
+            document.getElementById('headerContactLink').href = contact;
         }
 
         function getDefaultSettings() {
@@ -386,9 +547,7 @@
                 description: "Putz Api is a simple and lightweight REST API built with Express.js",
                 categories: getDemoCategories(),
                 linkWhatsapp: "https://t.me/putzpay",
-                linkChannel: "https://t.me/putzpay",
-                linkYoutube: "https://t.me/putzpay", 
-                linkGithub: "https://github.com"
+                linkChannel: "https://t.me/putzpay"
             };
         }
 
@@ -397,244 +556,363 @@
                 {
                     name: "Downloader",
                     items: [
-                        { name: "Instagram Downloader", method: "GET", path: "/download/instagram", description: "Download Instagram videos", parameters: { apikey: { type: "string", example: "key123", required: true }, url: { type: "string", example: "https://instagram.com/p/xxx", required: true }, format: { type: "select", selection: ["mp3","mp4","hd","sd"], value: "mp4", required: false } } },
-                        { name: "YouTube Downloader", method: "GET", path: "/api/download/youtube", description: "YouTube audio/video", parameters: { apikey: { type: "string", required: true }, url: { type: "string", required: true }, quality: { type: "select", selection: ["360p","720p","1080p","4k"], value: "720p" } } }
-                    ]
-                },
-                {
-                    name: "Alight Motion",
-                    items: [
-                        {
-                            name: "Email Send",
-                            method: "GET",
-                            path: "/api/email-send",
-                            description: "Mengirim tautan verifikasi Alight Motion Premium ke email target.",
-                            parameters: {
-                                apikey: { type: "string", example: "ptz", required: true },
-                                email: { type: "string", example: "user@gmail.com", required: true }
-                            }
-                        },
-                        {
-                            name: "Email Verify",
-                            method: "GET",
-                            path: "/api/email-verify",
-                            description: "Memverifikasi magic link URL dari inbox email untuk mengaktifkan lisensi Alight Motion Premium.",
-                            parameters: {
-                                apikey: { type: "string", example: "ptz", required: true },
-                                email: { type: "string", example: "user@gmail.com", required: true },
-                                link: { type: "string", example: "https://example.com/magic-link", required: true }
-                            }
-                        }
-                    ]
-                },
-                {
-                    name: "AI Tools",
-                    items: [
-                        { name: "ChatGPT", method: "GET", path: "/api/ai/chatgpt", description: "OpenAI chatbot", parameters: { apikey: { type: "string", required: true }, prompt: { type: "string", example: "What is AI?", required: true }, model: { type: "select", selection: ["gpt-3.5","gpt-4","gpt-4-turbo"], value: "gpt-3.5" } } }
-                    ]
-                },
-                {
-                    name: "Search",
-                    items: [
-                        { name: "Google Search", method: "GET", path: "/api/search/google", description: "Web search", parameters: { apikey: { type: "string", required: true }, query: { type: "string", required: true }, limit: { type: "select", selection: ["10","20","30","50"], value: "10" } } }
+                        { name: "Instagram Downloader", method: "GET", path: "/api/download/instagram", description: "Download Instagram reels, post, & stories", parameters: { apikey: { type: "string", example: "ptz", required: true }, url: { type: "string", example: "https://instagram.com/p/xxx", required: true } } },
+                        { name: "TikTok Downloader", method: "GET", path: "/api/download/tiktok", description: "Download TikTok videos no watermark", parameters: { apikey: { type: "string", example: "ptz", required: true }, url: { type: "string", example: "https://vt.tiktok.com/xxx", required: true } } }
                     ]
                 }
             ];
         }
 
-        async function loadAPIData() {
-            if (settings.categories && settings.categories.length) {
-                originalCategories = JSON.parse(JSON.stringify(settings.categories));
-                // Pastikan kategori Alight Motion selalu ada
-                const hasAlight = originalCategories.some(c => c.name && c.name.toLowerCase() === 'alight motion');
-                if (!hasAlight) {
-                    const demoAlight = getDemoCategories().find(c => c.name === 'Alight Motion');
-                    if (demoAlight) originalCategories.push(demoAlight);
-                }
-            } else {
-                originalCategories = getDemoCategories();
+        // ==================== SIDEBAR & NAVIGATION BUILDERS ====================
+        function buildSidebarNav(filterKeyword = '') {
+            const list = document.getElementById('sidebarNavList');
+            if (!list) return;
+            list.innerHTML = '';
+
+            const kw = filterKeyword.toLowerCase().trim();
+
+            // 1. Dashboard Link
+            if (!kw || 'dashboard'.includes(kw)) {
+                const isDashActive = currentView === 'dashboard';
+                const dashLi = document.createElement('a');
+                dashLi.href = 'javascript:void(0)';
+                dashLi.onclick = () => switchView('dashboard');
+                dashLi.className = `flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-all ${
+                    isDashActive ? 'bg-brand-600 text-white shadow-xs' : 'text-slate-700 hover:bg-slate-100'
+                }`;
+                dashLi.innerHTML = `
+                    <div class="flex items-center gap-2.5">
+                        <i class="fas fa-chart-pie ${isDashActive ? 'text-white' : 'text-slate-400'}"></i>
+                        <span>Dashboard</span>
+                    </div>
+                `;
+                list.appendChild(dashLi);
             }
-            allApiItems = flattenItems(originalCategories);
-        }
 
-        function setupUI() {
-            document.getElementById('sidebarTitle').innerText = settings.name || 'Putz Api';
-            document.getElementById('wm').innerHTML = `© 2026 ${settings.creator || 'PutzOfficial'}. All rights reserved.`;
-            
-            // Set profile link
-            const profileLink = document.getElementById('profileLink');
-            if (profileLink && (settings.linkWhatsapp || settings.linkChannel)) {
-                profileLink.href = settings.linkWhatsapp || settings.linkChannel;
+            // 2. All Endpoints Link
+            if (!kw || 'all endpoints'.includes(kw)) {
+                const isAllActive = currentView === 'all';
+                const allLi = document.createElement('a');
+                allLi.href = 'javascript:void(0)';
+                allLi.onclick = () => switchView('all');
+                allLi.className = `flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-all ${
+                    isAllActive ? 'bg-brand-600 text-white shadow-xs' : 'text-slate-700 hover:bg-slate-100'
+                }`;
+                allLi.innerHTML = `
+                    <div class="flex items-center gap-2.5">
+                        <i class="fas fa-layer-group ${isAllActive ? 'text-white' : 'text-slate-400'}"></i>
+                        <span>Semua Endpoints</span>
+                    </div>
+                    <span class="text-[10px] font-mono px-1.5 py-0.5 rounded-full ${isAllActive ? 'bg-brand-700 text-white' : 'bg-slate-100 text-slate-600'}">${allApiItems.length}</span>
+                `;
+                list.appendChild(allLi);
             }
-        }
 
-        // ---------- state persistence ----------
-        function saveState() {
-            try {
-                localStorage.setItem('api_docs_view', currentView);
-            } catch (e) {}
-        }
+            // Section Label
+            const divider = document.createElement('div');
+            divider.className = 'pt-3 pb-1 px-3 text-[10px] font-bold text-slate-400 uppercase tracking-wider';
+            divider.innerText = 'Kategori API';
+            list.appendChild(divider);
 
-        function restoreState() {
-            try {
-                const saved = localStorage.getItem('api_docs_view');
-                if (saved && (saved === 'dashboard' || saved === 'all' || originalCategories.some(c => c.name.toLowerCase() === saved))) {
-                    currentView = saved;
-                } else {
-                    currentView = 'dashboard';
-                }
-            } catch (e) {}
-        }
-
-        // ---------- sidebar builder (replaces old category filters) ----------
-        function buildSidebarMenu() {
-            const ul = document.getElementById('sidebarCategoryList');
-            ul.innerHTML = '';
-
-            // Dashboard item
-            const dashLi = document.createElement('li');
-            dashLi.className = `sidebar-item px-3 py-2.5 flex items-center gap-3 rounded-lg ${currentView === 'dashboard' ? 'active bg-gray-100' : ''}`;
-            dashLi.setAttribute('data-view', 'dashboard');
-            dashLi.innerHTML = `<i class="fas fa-chart-pie w-5 text-gray-500"></i><span class="text-sm font-medium">Dashboard</span>`;
-            ul.appendChild(dashLi);
-
-            // Divider
-            const divider = document.createElement('li');
-            divider.className = 'text-xs text-gray-400 pt-3 pb-1';
-            divider.innerText = 'CATEGORIES';
-            ul.appendChild(divider);
-
-            // All Endpoints
-            const allLi = document.createElement('li');
-            allLi.className = `sidebar-item px-3 py-2.5 flex items-center gap-3 rounded-lg ${currentView === 'all' ? 'active bg-gray-100' : ''}`;
-            allLi.setAttribute('data-view', 'all');
-            allLi.innerHTML = `<i class="fas fa-globe w-5 text-gray-500"></i><span class="text-sm font-medium">All Endpoints</span><span class="ml-auto text-xs bg-gray-200 px-2 py-0.5 rounded-full">${allApiItems.length}</span>`;
-            ul.appendChild(allLi);
-
-            // Categories
+            // 3. Category Items
             originalCategories.forEach(cat => {
                 if (!cat.name) return;
                 const lower = cat.name.toLowerCase();
-                const icon = categoryIcons[cat.name] || 'fa-folder';
-                const count = cat.items?.length || 0;
-                const li = document.createElement('li');
-                li.className = `sidebar-item px-3 py-2.5 flex items-center gap-3 rounded-lg ${currentView === lower ? 'active bg-gray-100' : ''}`;
-                li.setAttribute('data-view', lower);
-                li.innerHTML = `<i class="fas ${icon} w-5 text-gray-500"></i><span class="text-sm font-medium">${cat.name}</span><span class="ml-auto text-xs bg-gray-200 px-2 py-0.5 rounded-full">${count}</span>`;
-                ul.appendChild(li);
-            });
+                if (kw && !lower.includes(kw)) return;
 
-            // Attach click handlers
-            document.querySelectorAll('.sidebar-item').forEach(item => {
-                item.addEventListener('click', function(e) {
-                    document.querySelectorAll('.sidebar-item').forEach(el => el.classList.remove('active', 'bg-gray-100'));
-                    this.classList.add('active', 'bg-gray-100');
-                    const view = this.dataset.view;
-                    if (view) {
-                        currentView = view;
-                        saveState();
-                        render();
-                        // close mobile sidebar
-                        const toggle = document.getElementById('mobileMenuToggle');
-                        if (toggle) toggle.checked = false;
-                    }
-                });
+                const isActive = currentView === lower;
+                const icon = categoryIcons[cat.name] || 'fas fa-folder';
+                const count = (cat.items || []).length;
+
+                const catA = document.createElement('a');
+                catA.href = 'javascript:void(0)';
+                catA.onclick = () => switchView(lower);
+                catA.className = `flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-all ${
+                    isActive ? 'bg-brand-600 text-white shadow-xs' : 'text-slate-700 hover:bg-slate-100'
+                }`;
+                catA.innerHTML = `
+                    <div class="flex items-center gap-2.5 truncate pr-2">
+                        <i class="${icon} ${isActive ? 'text-white' : 'text-slate-400'} text-xs w-4 text-center"></i>
+                        <span class="truncate">${cat.name}</span>
+                    </div>
+                    <span class="text-[10px] font-mono px-1.5 py-0.5 rounded-full ${isActive ? 'bg-brand-700 text-white' : 'bg-slate-100 text-slate-600'}">${count}</span>
+                `;
+                list.appendChild(catA);
             });
         }
 
-        // ---------- render based on currentView ----------
-        function render() {
-            // Update navbar title
-            updatePageTitle();
-            
-            const container = document.getElementById('dynamicContent');
+        function filterSidebarCategories(val) {
+            buildSidebarNav(val);
+        }
+
+        function buildQuickPills() {
+            const container = document.getElementById('quickCategoryPills');
+            if (!container) return;
+            container.innerHTML = '';
+
+            // Dashboard Pill
+            const dashPill = document.createElement('button');
+            dashPill.type = 'button';
+            dashPill.onclick = () => switchView('dashboard');
+            dashPill.className = `px-3 py-1 rounded-lg font-medium transition-all ${
+                currentView === 'dashboard' ? 'bg-brand-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+            }`;
+            dashPill.innerHTML = `<i class="fas fa-chart-pie mr-1 text-[10px]"></i> Dashboard`;
+            container.appendChild(dashPill);
+
+            // All Endpoints Pill
+            const allPill = document.createElement('button');
+            allPill.type = 'button';
+            allPill.onclick = () => switchView('all');
+            allPill.className = `px-3 py-1 rounded-lg font-medium transition-all ${
+                currentView === 'all' ? 'bg-brand-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+            }`;
+            allPill.innerHTML = `<i class="fas fa-layer-group mr-1 text-[10px]"></i> Semua (${allApiItems.length})`;
+            container.appendChild(allPill);
+
+            // Categories Pills
+            originalCategories.forEach(cat => {
+                const lower = cat.name.toLowerCase();
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => switchView(lower);
+                btn.className = `px-3 py-1 rounded-lg font-medium transition-all ${
+                    currentView === lower ? 'bg-brand-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                }`;
+                btn.innerHTML = `${cat.name} <span class="opacity-70 text-[10px]">(${cat.items?.length || 0})</span>`;
+                container.appendChild(btn);
+            });
+        }
+
+        function switchView(viewName) {
+            currentView = viewName;
+            searchQuery = '';
+            const gInput = document.getElementById('globalSearchInput');
+            const mInput = document.getElementById('mobileSearchInput');
+            if (gInput) gInput.value = '';
+            if (mInput) mInput.value = '';
+            document.getElementById('clearSearchBtn')?.classList.add('hidden');
+
+            buildSidebarNav();
+            buildQuickPills();
+            renderView();
+            smoothScrollToTop();
+
+            toggleMobileSidebar(false);
+        }
+
+        function toggleMobileSidebar(open) {
+            const sidebar = document.getElementById('sidebar');
+            const backdrop = document.getElementById('mobileBackdrop');
+            if (open) {
+                sidebar.classList.remove('-translate-x-full');
+                backdrop.classList.remove('hidden');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+                backdrop.classList.add('hidden');
+            }
+        }
+
+        // ==================== SEARCH HANDLERS ====================
+        function handleGlobalSearch(val) {
+            searchQuery = val.trim().toLowerCase();
+            const clearBtn = document.getElementById('clearSearchBtn');
+            if (clearBtn) {
+                if (searchQuery) clearBtn.classList.remove('hidden');
+                else clearBtn.classList.add('hidden');
+            }
+            if (searchQuery && currentView === 'dashboard') {
+                currentView = 'all';
+                buildSidebarNav();
+                buildQuickPills();
+            }
+            renderView();
+        }
+
+        function clearGlobalSearch() {
+            searchQuery = '';
+            const gInput = document.getElementById('globalSearchInput');
+            const mInput = document.getElementById('mobileSearchInput');
+            if (gInput) gInput.value = '';
+            if (mInput) mInput.value = '';
+            document.getElementById('clearSearchBtn')?.classList.add('hidden');
+            renderView();
+        }
+
+        // ==================== SMOOTH SCROLL UTILITIES ====================
+        function smoothScrollToTop() {
+            const container = document.getElementById('mainScrollContainer');
+            if (container) {
+                container.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function smoothScrollToBottom() {
+            const container = document.getElementById('mainScrollContainer');
+            if (container) {
+                container.scrollTo({ top: container.scrollHeight, behavior: 'smooth' });
+            }
+        }
+
+        // ==================== VIEW RENDERERS ====================
+        function renderView() {
+            const container = document.getElementById('dynamicContentArea');
+            if (!container) return;
+
+            // Update top bar text
             if (currentView === 'dashboard') {
-                hideMobileSearch();
+                document.getElementById('topBarTitle').innerText = 'Dashboard Overview';
+                document.getElementById('topBarSubtitle').innerText = 'Statistik real-time, status server, dan panduan API';
                 renderDashboard(container);
-            } else {
-                showMobileSearch();
-                renderEndpoints(container);
-            }
-        }
-
-        function updatePageTitle() {
-            const titleEl = document.getElementById('pageTitle');
-            if (!titleEl) return;
-            if (currentView === 'dashboard') {
-                titleEl.innerText = 'Dashboard';
             } else if (currentView === 'all') {
-                titleEl.innerText = 'All Endpoints';
+                document.getElementById('topBarTitle').innerText = 'Semua Endpoints';
+                document.getElementById('topBarSubtitle').innerText = `Menampilkan seluruh ${allApiItems.length} endpoint aktif`;
+                renderEndpointsList(container);
             } else {
-                // find category name with proper case
-                const cat = originalCategories.find(c => c.name.toLowerCase() === currentView);
-                titleEl.innerText = cat ? cat.name : 'API';
+                const found = originalCategories.find(c => c.name.toLowerCase() === currentView);
+                const title = found ? found.name : 'Endpoints';
+                document.getElementById('topBarTitle').innerText = `Kategori: ${title}`;
+                document.getElementById('topBarSubtitle').innerText = `Menampilkan endpoint khusus kategori ${title}`;
+                renderEndpointsList(container);
             }
         }
 
-        function hideMobileSearch() {
-            const wrapper = document.getElementById('mobileSearchWrapper');
-            if (wrapper) wrapper.style.display = 'none';
-        }
-
-        function showMobileSearch() {
-            let wrapper = document.getElementById('mobileSearchWrapper');
-            if (!wrapper) {
-                wrapper = document.createElement('div');
-                wrapper.id = 'mobileSearchWrapper';
-                wrapper.className = 'search-wrapper md:hidden';
-                wrapper.innerHTML = `<input type="text" id="mobileSearchInput" class="form-control-custom text-sm w-full" placeholder="Search endpoints..." value="">`;
-                document.getElementById('mainContentArea').prepend(wrapper);
-                document.getElementById('mobileSearchInput')?.addEventListener('input', function(e) {
-                    renderEndpoints(document.getElementById('dynamicContent'));
-                });
-            }
-            wrapper.style.display = 'block';
-        }
-
-        // ---------- dashboard render ----------
+        // Dashboard Renderer (Light Mode, Bento Grid, Rich UX)
         function renderDashboard(container) {
-            const ipUser = (window.appData && window.appData.ip) || 'Memuat...';
-            const battrayUser = (window.appData && window.appData.battery) || 'Memuat...';
-            const timeServer = (window.appData && window.appData.timeServer) || new Date().toLocaleTimeString('id-ID', { hour12: false }) + ' WIB';
-            const baseUrl = window.location.origin;
-
-            const stats = [
-                { label: 'IP user', value: ipUser, icon: 'fa-network-wired', color: 'bg-black/85 text-white' },
-                { label: 'Battray User', value: battrayUser, icon: 'fa-battery-three-quarters', color: 'bg-black/85 text-white' },
-                { label: 'Time Server', value: timeServer, icon: 'fa-clock', color: 'bg-black/85 text-white' },
-                { label: 'Base Url', value: baseUrl, icon: 'fa-link', color: 'bg-black/85 text-white' },
-            ];
+            const clientStats = window.clientMetrics || {
+                ip: 'Memuat...',
+                battery: 'Memuat...',
+                serverTime: new Date().toLocaleTimeString('id-ID', { hour12: false }) + ' WIB',
+                baseUrl: window.location.origin
+            };
 
             let html = `
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-            `;
-            stats.forEach(stat => {
-                html += `
-                    <div class="stat-card flex items-center p-4 gap-3">
-                        <div class="w-10 h-10 rounded-xl ${stat.color} flex items-center justify-center text-base">
-                            <i class="fas ${stat.icon}"></i>
-                        </div>
+                <!-- Welcome Banner -->
+                <div class="bg-gradient-to-r from-brand-50 via-indigo-50/50 to-white border border-brand-100/80 rounded-2xl p-5 sm:p-6 shadow-xs">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                         <div>
-                            <p class="dashboard-stat-label">${stat.label}</p>
-                            <p class="dashboard-stat-value">${stat.value}</p>
+                            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-brand-100/80 text-brand-700 border border-brand-200/60 mb-2">
+                                <i class="fas fa-sparkles text-brand-600"></i> REST API Documentation Engine
+                            </div>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-tight">Putz API v2.0 Platform</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl">
+                                Akses lebih dari <strong class="text-brand-700">200+ endpoint modern</strong> mulai dari downloader media, AI Tools, Music Player, Anime Streaming, Tools Otomatisasi, hingga integrasi GoMerch QRIS.
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <button onclick="switchView('all')" class="px-4 py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-xl text-xs flex items-center gap-2 shadow-sm active:scale-95 transition-all">
+                                <i class="fas fa-compass"></i> Jelajahi Endpoint
+                            </button>
+                            <a href="https://t.me/putzpay" target="_blank" class="px-4 py-2.5 bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 font-semibold rounded-xl text-xs flex items-center gap-2 shadow-xs transition-all">
+                                <i class="fab fa-telegram text-sky-500"></i> Hubungi Admin
+                            </a>
                         </div>
                     </div>
-                `;
-            });
-            html += `</div>`;
+                </div>
 
-            // Informasi API
-            const channelUrl = settings.linkChannel || 'https://whatsapp.com/channel/0029Vb7HGkP7j6g5lLi0JY0f';
-            html += `
-                <div class="mt-6">
-                    <div class="info-card bg-blue-50 border-l-4 border-blue-500 p-4 rounded-lg">
-                        <h3 class="text-base font-semibold text-gray-800 mb-2 flex items-center gap-2">
-                            <i class="fas fa-info-circle text-blue-500"></i> Informasi Api
-                        </h3>
-                        <p class="text-sm text-gray-700">
-                            Jangan lupa Follow Channel WhatsApp Untuk Mengetahui Informasi Update Terbaru Tentang API 
-                            <a href="${channelUrl}" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-medium hover:underline">klik disini</a>
+                <!-- Bento Metrics Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    
+                    <!-- Card 1: IP Address -->
+                    <div class="bg-white border border-slate-200/80 rounded-2xl p-4.5 card-hover shadow-xs flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 border border-blue-100 flex items-center justify-center text-lg flex-shrink-0">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">IP Pengguna</p>
+                            <div class="flex items-center gap-1.5 mt-0.5">
+                                <p class="text-sm font-bold text-slate-800 font-mono truncate" id="dispIpUser">${clientStats.ip}</p>
+                                <button type="button" onclick="copyTextToClipboard('${clientStats.ip}', 'IP Copied')" class="text-slate-400 hover:text-brand-600 text-xs">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Battery User -->
+                    <div class="bg-white border border-slate-200/80 rounded-2xl p-4.5 card-hover shadow-xs flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-100 flex items-center justify-center text-lg flex-shrink-0">
+                            <i class="fas fa-battery-three-quarters"></i>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Baterai Pengguna</p>
+                            <p class="text-sm font-bold text-slate-800 mt-0.5" id="dispBattery">${clientStats.battery}</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Server Clock -->
+                    <div class="bg-white border border-slate-200/80 rounded-2xl p-4.5 card-hover shadow-xs flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-xl bg-purple-50 text-purple-600 border border-purple-100 flex items-center justify-center text-lg flex-shrink-0">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Waktu Server</p>
+                            <p class="text-sm font-bold text-slate-800 font-mono mt-0.5" id="dispServerTime">${clientStats.serverTime}</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Base URL -->
+                    <div class="bg-white border border-slate-200/80 rounded-2xl p-4.5 card-hover shadow-xs flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 border border-amber-100 flex items-center justify-center text-lg flex-shrink-0">
+                            <i class="fas fa-link"></i>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Base URL Host</p>
+                            <div class="flex items-center gap-1.5 mt-0.5">
+                                <p class="text-xs font-bold text-slate-800 font-mono truncate">${clientStats.baseUrl}</p>
+                                <button type="button" onclick="copyTextToClipboard('${clientStats.baseUrl}', 'Base URL Copied')" class="text-slate-400 hover:text-brand-600 text-xs">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WhatsApp Announcement Card -->
+                <div class="bg-blue-50/70 border border-blue-200 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
+                    <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center text-sm flex-shrink-0 mt-0.5 shadow-xs">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <div class="flex-1 text-xs">
+                        <h4 class="font-bold text-slate-900 text-sm mb-1">Informasi Update & Pengumuman API</h4>
+                        <p class="text-slate-600 leading-relaxed">
+                            Jangan lewatkan update penambahan endpoint baru, perbaikan fitur, maupun perubahan token apikey. Bergabunglah dengan channel resmi kami untuk mendapatkan informasi terkini secara langsung.
                         </p>
+                        <a href="https://t.me/putzpay" target="_blank" class="inline-flex items-center gap-1.5 font-bold text-blue-700 hover:text-blue-800 mt-2">
+                            Ikuti Saluran Update <i class="fas fa-arrow-right text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Explore by Categories Grid -->
+                <div class="mt-8">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                            <i class="fas fa-grid-2 text-brand-600"></i> Kategori API Unggulan
+                        </h4>
+                        <button onclick="switchView('all')" class="text-xs font-semibold text-brand-600 hover:text-brand-700">
+                            Lihat Semua (${allApiItems.length}) →
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+                        ${originalCategories.map(cat => {
+                            const icon = categoryIcons[cat.name] || 'fas fa-folder';
+                            const count = cat.items?.length || 0;
+                            return `
+                                <button type="button" onclick="switchView('${cat.name.toLowerCase()}')" 
+                                        class="bg-white border border-slate-200/80 hover:border-brand-300 rounded-xl p-3.5 text-left card-hover shadow-xs flex flex-col justify-between group">
+                                    <div class="w-9 h-9 rounded-lg bg-slate-100 group-hover:bg-brand-50 group-hover:text-brand-600 text-slate-600 flex items-center justify-center text-sm transition-colors mb-2.5">
+                                        <i class="${icon}"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="text-xs font-bold text-slate-900 truncate">${cat.name}</h5>
+                                        <p class="text-[11px] text-slate-400 font-mono mt-0.5">${count} Endpoint</p>
+                                    </div>
+                                </button>
+                            `;
+                        }).join('')}
                     </div>
                 </div>
             `;
@@ -642,145 +920,216 @@
             container.innerHTML = html;
         }
 
-        // ---------- endpoints rendering ----------
-        function renderEndpoints(container) {
-            const searchTerm = document.getElementById('mobileSearchInput')?.value.toLowerCase().trim() || '';
+        // ==================== ENDPOINTS LIST RENDERER ====================
+        function renderEndpointsList(container) {
             let categoriesToRender = [];
 
             if (currentView === 'all') {
-                categoriesToRender = originalCategories.map(cat => ({
-                    ...cat,
-                    items: cat.items.filter(item => 
-                        !searchTerm || 
-                        item.name?.toLowerCase().includes(searchTerm) ||
-                        item.path?.toLowerCase().includes(searchTerm) ||
-                        item.description?.toLowerCase().includes(searchTerm)
-                    )
-                })).filter(cat => cat.items.length > 0);
+                categoriesToRender = originalCategories.map(cat => {
+                    const matchedItems = (cat.items || []).filter(item => {
+                        if (!searchQuery) return true;
+                        return (
+                            (item.name && item.name.toLowerCase().includes(searchQuery)) ||
+                            (item.path && item.path.toLowerCase().includes(searchQuery)) ||
+                            (item.description && item.description.toLowerCase().includes(searchQuery))
+                        );
+                    });
+                    return { ...cat, items: matchedItems };
+                }).filter(cat => cat.items.length > 0);
             } else {
                 const found = originalCategories.find(c => c.name.toLowerCase() === currentView);
                 if (found) {
-                    const filtered = found.items.filter(item => 
-                        !searchTerm || 
-                        item.name?.toLowerCase().includes(searchTerm) ||
-                        item.path?.toLowerCase().includes(searchTerm) ||
-                        item.description?.toLowerCase().includes(searchTerm)
-                    );
-                    if (filtered.length) {
-                        categoriesToRender = [{ ...found, items: filtered }];
+                    const matchedItems = (found.items || []).filter(item => {
+                        if (!searchQuery) return true;
+                        return (
+                            (item.name && item.name.toLowerCase().includes(searchQuery)) ||
+                            (item.path && item.path.toLowerCase().includes(searchQuery)) ||
+                            (item.description && item.description.toLowerCase().includes(searchQuery))
+                        );
+                    });
+                    if (matchedItems.length > 0) {
+                        categoriesToRender = [{ ...found, items: matchedItems }];
                     }
                 }
             }
 
             if (categoriesToRender.length === 0) {
                 container.innerHTML = `
-                    <div class="text-center py-12">
-                        <i class="fas fa-search text-gray-300 text-4xl mb-4"></i>
-                        <h3 class="text-base font-medium text-gray-700">No endpoints found</h3>
-                        <p class="text-gray-500 text-sm mt-1">Try a different search or category.</p>
+                    <div class="bg-white border border-slate-200 rounded-2xl p-12 text-center my-6">
+                        <div class="w-14 h-14 bg-slate-100 rounded-2xl flex items-center justify-center mx-auto mb-3 text-slate-400 text-xl">
+                            <i class="fas fa-magnifying-glass"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-800 text-base">Endpoint Tidak Ditemukan</h4>
+                        <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
+                            Tidak ada endpoint yang cocok dengan kata kunci pencarian "<strong>${searchQuery}</strong>".
+                        </p>
+                        <button onclick="clearGlobalSearch()" class="mt-4 px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-semibold shadow-xs">
+                            Reset Pencarian
+                        </button>
                     </div>
                 `;
                 return;
             }
 
             let html = '';
-            categoriesToRender.forEach((category) => {
-                const actualCatIdx = originalCategories.findIndex(c => c.name === category.name);
-                html += `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">`;
 
-                category.items.forEach((item) => {
-                    const actualItemIdx = originalCategories[actualCatIdx].items.findIndex(
-                        i => i.name === item.name && i.path === item.path
-                    );
-                    const idx = actualItemIdx !== -1 ? actualItemIdx : 0;
-                    const method = item.method || 'GET';
-                    const path = item.path || '';
-                    const initialUrl = window.location.origin + path;
-                    html += `
-                    <div class="api-item">
-                        <div class="api-item-content" onclick="toggleEndpoint(${actualCatIdx}, ${idx})">
-                            <div class="flex-1 min-w-0 pr-3">
-                                <div class="flex items-center gap-2 flex-wrap mb-1">
-                                    <h5 class="font-semibold text-gray-900 text-sm truncate">${item.name}</h5>
-                                    <code class="text-[11px] font-mono font-medium text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded">${path}</code>
+            categoriesToRender.forEach(category => {
+                const catIdx = originalCategories.findIndex(c => c.name === category.name);
+                const icon = categoryIcons[category.name] || 'fas fa-folder';
+
+                html += `
+                    <div class="space-y-3 pt-2">
+                        <div class="flex items-center justify-between border-b border-slate-200/80 pb-2.5">
+                            <div class="flex items-center gap-2">
+                                <div class="w-7 h-7 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center text-xs">
+                                    <i class="${icon}"></i>
                                 </div>
-                                <p class="text-gray-500 text-xs line-clamp-1">${item.description || ''}</p>
+                                <h3 class="text-sm sm:text-base font-bold text-slate-900">${category.name}</h3>
                             </div>
-                            <button class="btn-dark-custom text-xs flex-shrink-0">${method}</button>
+                            <span class="text-xs font-mono font-semibold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">${category.items.length} API</span>
                         </div>
-                        <div id="endpoint-${actualCatIdx}-${idx}" class="endpoint-expand">
-                            <div class="bg-white px-5 mb-6 rounded-xl">
-                                <div id="method-content-${actualCatIdx}-${idx}" class="tab-content active">
-                                    <form id="form-${actualCatIdx}-${idx}">
-                                        <div class="mb-4 space-y-3" id="params-container-${actualCatIdx}-${idx}"></div>
-                                        <div class="mb-4">
-                                            <div class="code-block px-4 py-3 text-sm truncate" id="url-display-${actualCatIdx}-${idx}">${initialUrl}</div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                `;
+
+                category.items.forEach(item => {
+                    const itemIdx = originalCategories[catIdx].items.findIndex(i => i.name === item.name && i.path === item.path);
+                    const actualIdx = itemIdx !== -1 ? itemIdx : 0;
+                    const method = (item.method || 'GET').toUpperCase();
+                    const path = item.path || '';
+                    const fullUrl = window.location.origin + path;
+
+                    html += `
+                        <div class="bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-xs hover:border-slate-300 card-hover flex flex-col justify-between" id="card-${catIdx}-${actualIdx}">
+                            <!-- Header Info -->
+                            <div class="p-4 cursor-pointer" onclick="toggleEndpointConsole(${catIdx}, ${actualIdx})">
+                                <div class="flex items-start justify-between gap-2 mb-1.5">
+                                    <h4 class="font-bold text-sm text-slate-900 truncate flex-1">${item.name}</h4>
+                                    ${getMethodBadge(method)}
+                                </div>
+
+                                <div class="flex items-center gap-1.5 mb-2">
+                                    <code class="text-[11px] font-mono font-medium text-slate-600 bg-slate-100 px-2 py-0.5 rounded truncate max-w-full" title="${path}">${path}</code>
+                                </div>
+
+                                <p class="text-xs text-slate-500 line-clamp-2 leading-relaxed">${item.description || 'Tidak ada deskripsi tambahan.'}</p>
+                            </div>
+
+                            <!-- Bottom Action Bar -->
+                            <div class="px-4 py-2.5 bg-slate-50/80 border-t border-slate-100 flex items-center justify-between text-xs">
+                                <button type="button" onclick="toggleEndpointConsole(${catIdx}, ${actualIdx})" 
+                                        class="font-bold text-brand-600 hover:text-brand-700 flex items-center gap-1.5 py-1">
+                                    <i class="fas fa-play text-[10px]"></i> Coba API <i class="fas fa-chevron-down text-[9px] transition-transform" id="chevron-${catIdx}-${actualIdx}"></i>
+                                </button>
+                                <div class="flex items-center gap-1">
+                                    <button type="button" onclick="copyTextToClipboard('${fullUrl}', 'URL Endpoint Disalin')" 
+                                            class="w-7 h-7 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors" title="Salin Full URL">
+                                        <i class="fas fa-copy text-xs"></i>
+                                    </button>
+                                    <a href="${fullUrl}" target="_blank" class="w-7 h-7 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors" title="Buka di tab baru">
+                                        <i class="fas fa-external-link-alt text-xs"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Expandable Console / Tester -->
+                            <div id="endpoint-console-${catIdx}-${actualIdx}" class="endpoint-expand bg-white border-t border-slate-200">
+                                <div class="p-4 space-y-4">
+                                    
+                                    <!-- Request Form -->
+                                    <form id="form-${catIdx}-${actualIdx}" onsubmit="event.preventDefault(); executeRequest(${catIdx}, ${actualIdx}, '${method}');">
+                                        
+                                        <!-- Form Input Parameters -->
+                                        <div class="space-y-2.5 mb-3" id="params-container-${catIdx}-${actualIdx}">
+                                            <!-- Injected by initializeEndpointParameters -->
                                         </div>
-                                        <div class="flex gap-2">
-                                            <button type="button" onclick="executeRequest(${actualCatIdx}, ${idx}, '${method}')" 
-                                                class="flex-1 bg-black/85 text-white font-medium py-3 px-4 text-sm flex items-center justify-center gap-2 rounded-lg">
-                                                <i class="fas fa-play"></i> Execute
+
+                                        <!-- Live URL Display -->
+                                        <div class="mb-3">
+                                            <div class="flex items-center justify-between text-[11px] text-slate-400 font-mono mb-1">
+                                                <span>Request URL:</span>
+                                                <button type="button" onclick="copyTextToClipboard(document.getElementById('url-display-${catIdx}-${actualIdx}').innerText, 'URL Disalin')" class="hover:text-brand-600">
+                                                    <i class="fas fa-copy"></i>
+                                                </button>
+                                            </div>
+                                            <div class="text-[11px] font-mono bg-slate-50 border border-slate-200 rounded-lg p-2 text-slate-700 break-all select-all" id="url-display-${catIdx}-${actualIdx}">${fullUrl}</div>
+                                        </div>
+
+                                        <!-- Action Buttons -->
+                                        <div class="flex items-center gap-2">
+                                            <button type="submit" 
+                                                    class="flex-1 py-2 px-3 bg-brand-600 hover:bg-brand-700 active:scale-98 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 shadow-xs transition-all">
+                                                <i class="fas fa-paper-plane text-[10px]"></i> Send Request
                                             </button>
-                                            <button type="button" onclick="clearResponse(${actualCatIdx}, ${idx})" 
-                                                class="px-4 bg-gray-100 text-gray-800 rounded-lg text-sm"><i class="fas fa-redo"></i></button>
+                                            <button type="button" onclick="clearEndpointForm(${catIdx}, ${actualIdx})" 
+                                                    class="py-2 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold transition-all" title="Reset Form">
+                                                <i class="fas fa-rotate-left"></i>
+                                            </button>
                                         </div>
                                     </form>
-                                    <div id="response-${actualCatIdx}-${idx}" class="mt-5 hidden">
-                                        <div class="flex justify-between items-center mb-2">
-                                            <span class="content-type-badge" id="content-type-${actualCatIdx}-${idx}"></span>
-                                            <span class="text-xs text-gray-500" id="response-time-${actualCatIdx}-${idx}"></span>
-                                            <button onclick="copyResponse(${actualCatIdx}, ${idx})" class="text-gray-600"><i class="fas fa-copy"></i></button>
+
+                                    <!-- Response Area (Initially Hidden) -->
+                                    <div id="response-box-${catIdx}-${actualIdx}" class="hidden space-y-2 pt-2 border-t border-slate-100">
+                                        <div class="flex items-center justify-between text-xs">
+                                            <div class="flex items-center gap-2">
+                                                <span id="response-status-${catIdx}-${actualIdx}" class="font-bold text-emerald-600 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded text-[11px]">200 OK</span>
+                                                <span id="response-time-${catIdx}-${actualIdx}" class="text-[11px] font-mono text-slate-400">120ms</span>
+                                            </div>
+                                            <button type="button" onclick="copyResponseContent(${catIdx}, ${actualIdx})" class="text-xs font-semibold text-slate-500 hover:text-brand-600 flex items-center gap-1">
+                                                <i class="fas fa-copy"></i> Salin JSON
+                                            </button>
                                         </div>
-                                        <div class="bg-gray-50 border rounded-lg p-3 response-media-container" id="response-content-${actualCatIdx}-${idx}"></div>
+
+                                        <!-- Media / JSON Result Container -->
+                                        <div id="response-content-${catIdx}-${actualIdx}" class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs overflow-x-auto min-h-[100px] flex items-center justify-center">
+                                            <!-- Injected after request -->
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                    </div>`;
+                    `;
                 });
-                html += `</div>`;
+
+                html += `</div></div>`;
             });
 
             container.innerHTML = html;
 
-            // initialize parameters for each endpoint
+            // Initialize all form inputs for rendered categories
             categoriesToRender.forEach(category => {
-                const actualCatIdx = originalCategories.findIndex(c => c.name === category.name);
-                category.items.forEach((item) => {
-                    const actualItemIdx = originalCategories[actualCatIdx].items.findIndex(
-                        i => i.name === item.name && i.path === item.path
-                    );
-                    const idx = actualItemIdx !== -1 ? actualItemIdx : 0;
-                    if (item.parameters) {
-                        initializeEndpointParameters(actualCatIdx, idx, item);
-                    }
+                const catIdx = originalCategories.findIndex(c => c.name === category.name);
+                category.items.forEach(item => {
+                    const itemIdx = originalCategories[catIdx].items.findIndex(i => i.name === item.name && i.path === item.path);
+                    const actualIdx = itemIdx !== -1 ? itemIdx : 0;
+                    initializeEndpointParameters(catIdx, actualIdx, item);
                 });
             });
         }
 
-        // ---------- parameter initialization ----------
-        function initializeEndpointParameters(catIndex, endpointIndex, item) {
-            const container = document.getElementById(`params-container-${catIndex}-${endpointIndex}`);
+        // ==================== INTERACTIVE FORM BUILDER ====================
+        function initializeEndpointParameters(catIdx, endpointIdx, item) {
+            const container = document.getElementById(`params-container-${catIdx}-${endpointIdx}`);
             if (!container) return;
             const parameters = item.parameters || {};
             let html = '';
+
             for (const [paramName, paramConfig] of Object.entries(parameters)) {
                 const required = paramConfig.required === true;
                 const type = paramConfig.type || "string";
-                const example = paramConfig.example ? `Ex: ${paramConfig.example}` : `Input ${paramName}..`;
-                const value = paramConfig.value || "";
+                const example = paramConfig.example || "";
+                const value = paramConfig.value || (paramName === 'apikey' ? 'ptz' : '');
                 const selection = paramConfig.selection || [];
 
                 if (type === "select") {
-                    let options = '';
-                    selection.forEach(opt => {
-                        options += `<option value="${opt}" ${opt === value ? 'selected' : ''}>${opt}</option>`;
-                    });
+                    let opts = selection.map(opt => `<option value="${opt}" ${opt === value ? 'selected' : ''}>${opt}</option>`).join('');
                     html += `
                         <div>
-                            <label class="block text-sm font-medium mb-1">${paramName} ${required ? '*' : '(opt)'}</label>
-                            <select name="${paramName}" class="form-control-custom w-full text-sm" ${required ? 'required' : ''}>
-                                ${options}
+                            <label class="block text-[11px] font-bold text-slate-700 mb-1">
+                                ${paramName} ${required ? '<span class="text-rose-500">*</span>' : '<span class="text-slate-400 font-normal">(opsional)</span>'}
+                            </label>
+                            <select name="${paramName}" class="w-full px-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500" ${required ? 'required' : ''}>
+                                ${opts}
                             </select>
                         </div>
                     `;
@@ -791,44 +1140,48 @@
                     else if (type === "video") accept = "video/*";
                     html += `
                         <div>
-                            <label class="block text-sm font-medium mb-1">${paramName} ${required ? '*' : '(opt)'}</label>
-                            <input type="file" name="${paramName}" class="form-control-custom w-full" ${required ? 'required' : ''} onchange="handleFileSelect(${catIndex}, ${endpointIndex}, '${paramName}', this)" accept="${accept}">
-                            <div id="file-info-${catIndex}-${endpointIndex}-${paramName}" class="text-xs mt-1 hidden"></div>
+                            <label class="block text-[11px] font-bold text-slate-700 mb-1">
+                                ${paramName} ${required ? '<span class="text-rose-500">*</span>' : '<span class="text-slate-400 font-normal">(opsional)</span>'}
+                            </label>
+                            <input type="file" name="${paramName}" accept="${accept}" class="w-full text-xs text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border file:border-slate-200 file:text-xs file:font-semibold file:bg-white hover:file:bg-slate-100" ${required ? 'required' : ''}>
                         </div>
                     `;
                 } else {
                     html += `
                         <div>
-                            <label class="block text-sm font-medium mb-1">${paramName} ${required ? '*' : '(opt)'}</label>
-                            <input type="text" name="${paramName}" placeholder="${example}" value="${value}" class="form-control-custom w-full text-sm" ${required ? 'required' : ''}>
+                            <label class="block text-[11px] font-bold text-slate-700 mb-1">
+                                ${paramName} ${required ? '<span class="text-rose-500">*</span>' : '<span class="text-slate-400 font-normal">(opsional)</span>'}
+                            </label>
+                            <input type="text" name="${paramName}" placeholder="${example || 'Masukkan ' + paramName}" value="${value}" 
+                                   class="w-full px-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 font-mono" ${required ? 'required' : ''}>
                         </div>
                     `;
                 }
             }
+
             container.innerHTML = html;
 
-            // For GET, update URL on input
-            if (item.method === 'GET') {
+            // Live Update URL for GET endpoints
+            if ((item.method || 'GET').toUpperCase() === 'GET') {
                 const inputs = container.querySelectorAll('input, select');
                 inputs.forEach(input => {
-                    input.addEventListener('input', () => updateRequestUrl(catIndex, endpointIndex));
-                    input.addEventListener('change', () => updateRequestUrl(catIndex, endpointIndex));
+                    input.addEventListener('input', () => updateRequestUrl(catIdx, endpointIdx));
+                    input.addEventListener('change', () => updateRequestUrl(catIdx, endpointIdx));
                 });
-                const urlDisplay = document.getElementById(`url-display-${catIndex}-${endpointIndex}`);
-                if (urlDisplay) {
-                    const base = urlDisplay.textContent.split('?')[0];
-                    urlDisplay.dataset.baseUrl = base;
-                    setTimeout(() => updateRequestUrl(catIndex, endpointIndex), 100);
+                const urlDisp = document.getElementById(`url-display-${catIdx}-${endpointIdx}`);
+                if (urlDisp) {
+                    const base = urlDisp.textContent.split('?')[0];
+                    urlDisp.dataset.baseUrl = base;
+                    setTimeout(() => updateRequestUrl(catIdx, endpointIdx), 50);
                 }
             }
         }
 
-        // ---------- update displayed URL (used for GET) ----------
-        function updateRequestUrl(catIndex, endpointIndex) {
-            const form = document.getElementById(`form-${catIndex}-${endpointIndex}`);
-            const urlDisplay = document.getElementById(`url-display-${catIndex}-${endpointIndex}`);
-            if (!form || !urlDisplay) return { url: '', hasErrors: false };
-            
+        function updateRequestUrl(catIdx, endpointIdx) {
+            const form = document.getElementById(`form-${catIdx}-${endpointIdx}`);
+            const urlDisplay = document.getElementById(`url-display-${catIdx}-${endpointIdx}`);
+            if (!form || !urlDisplay) return '';
+
             let baseUrl = urlDisplay.dataset.baseUrl;
             if (!baseUrl) {
                 const currentUrl = urlDisplay.textContent.trim();
@@ -836,155 +1189,167 @@
                 baseUrl = qIndex !== -1 ? currentUrl.substring(0, qIndex) : currentUrl;
                 urlDisplay.dataset.baseUrl = baseUrl;
             }
-            
+
             const params = new URLSearchParams();
             form.querySelectorAll('input[type="text"], input[type="number"], select').forEach(inp => {
                 if (inp.name && inp.value && inp.value.trim() !== '') {
                     params.append(inp.name, inp.value.trim());
                 }
             });
-            
+
             const query = params.toString();
             const finalUrl = baseUrl + (query ? '?' + query : '');
             urlDisplay.textContent = finalUrl;
-            return { url: finalUrl, hasErrors: false };
+            return finalUrl;
         }
 
-        // ---------- execute request ----------
-        window.executeRequest = async function(catIndex, endpointIndex, method) {
-            const form = document.getElementById(`form-${catIndex}-${endpointIndex}`);
-            const item = originalCategories[catIndex]?.items[endpointIndex];
+        function toggleEndpointConsole(catIdx, endpointIdx) {
+            const el = document.getElementById(`endpoint-console-${catIdx}-${endpointIdx}`);
+            const icon = document.getElementById(`chevron-${catIdx}-${endpointIdx}`);
+            if (!el) return;
+            const isOpen = el.classList.contains('open');
+            if (isOpen) {
+                el.classList.remove('open');
+                if (icon) icon.style.transform = 'rotate(0deg)';
+            } else {
+                el.classList.add('open');
+                if (icon) icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        function clearEndpointForm(catIdx, endpointIdx) {
+            const form = document.getElementById(`form-${catIdx}-${endpointIdx}`);
+            const respBox = document.getElementById(`response-box-${catIdx}-${endpointIdx}`);
+            if (form) {
+                form.reset();
+            }
+            if (respBox) respBox.classList.add('hidden');
+            const item = originalCategories[catIdx]?.items[endpointIdx];
+            if (item && (item.method || 'GET').toUpperCase() === 'GET') {
+                updateRequestUrl(catIdx, endpointIdx);
+            }
+            showToast('Form berhasil di-reset', 'info');
+        }
+
+        // ==================== API EXECUTION HANDLER ====================
+        window.executeRequest = async function(catIdx, endpointIdx, method) {
+            const form = document.getElementById(`form-${catIdx}-${endpointIdx}`);
+            const item = originalCategories[catIdx]?.items[endpointIdx];
             if (!form || !item) return;
 
-            // required validation
-            for (const [name, conf] of Object.entries(item.parameters || {})) {
-                if (conf.required === true) {
-                    const input = form.querySelector(`[name="${name}"]`);
-                    if (!input) continue;
-                    const isFile = conf.type === 'file' || conf.type === 'image' || conf.type === 'video' || conf.type === 'audio';
-                    if (isFile) {
-                        if (!input.files || !input.files.length) {
-                            showToast(`${name} is required`, 'error');
-                            input.focus();
-                            return;
-                        }
-                    } else if (input.tagName === 'SELECT') {
-                        if (!input.value) {
-                            showToast(`${name} is required`, 'error');
-                            input.focus();
-                            return;
-                        }
-                    } else {
-                        if (!input.value.trim()) {
-                            showToast(`${name} is required`, 'error');
-                            input.focus();
-                            return;
-                        }
-                    }
-                }
-            }
+            const respBox = document.getElementById(`response-box-${catIdx}-${endpointIdx}`);
+            const contentDiv = document.getElementById(`response-content-${catIdx}-${endpointIdx}`);
+            const timeSpan = document.getElementById(`response-time-${catIdx}-${endpointIdx}`);
+            const statusBadge = document.getElementById(`response-status-${catIdx}-${endpointIdx}`);
 
-            const respDiv = document.getElementById(`response-${catIndex}-${endpointIndex}`);
-            const contentDiv = document.getElementById(`response-content-${catIndex}-${endpointIndex}`);
-            const timeSpan = document.getElementById(`response-time-${catIndex}-${endpointIndex}`);
-            const typeBadge = document.getElementById(`content-type-${catIndex}-${endpointIndex}`);
-            if (!respDiv || !contentDiv || !timeSpan || !typeBadge) return;
+            if (respBox) respBox.classList.remove('hidden');
+            if (contentDiv) contentDiv.innerHTML = `<div class="spinner my-4"></div>`;
 
-            respDiv.classList.remove('hidden');
-            contentDiv.innerHTML = `<div class="loader mx-auto my-8"></div>`;
-
-            let requestUrl = '';
             const start = Date.now();
+            let reqUrl = '';
 
             try {
-                if (method === 'POST' || method === 'PUT') {
-                    // Send as json body or form-data
+                const upperMethod = (method || 'GET').toUpperCase();
+
+                if (upperMethod === 'POST' || upperMethod === 'PUT') {
                     const formData = new FormData(form);
-                    requestUrl = document.getElementById(`url-display-${catIndex}-${endpointIndex}`).textContent.trim().split('?')[0];
-                    
-                    // Convert formData to JSON object for backend compatibility
+                    reqUrl = document.getElementById(`url-display-${catIdx}-${endpointIdx}`).textContent.trim().split('?')[0];
+
                     const payload = {};
                     formData.forEach((value, key) => {
-                        if (typeof value === 'string') {
-                            payload[key] = value;
-                        }
+                        if (typeof value === 'string') payload[key] = value;
                     });
 
-                    const res = await fetch(requestUrl, {
-                        method: method,
+                    const res = await fetch(reqUrl, {
+                        method: upperMethod,
                         headers: {
                             'Content-Type': 'application/json',
                             'Accept': 'application/json, */*'
                         },
                         body: JSON.stringify(payload)
                     });
-                    await handleResponse(res, catIndex, endpointIndex, start);
+                    await handleApiResponse(res, catIdx, endpointIdx, start);
                 } else {
-                    // GET request: use updateRequestUrl to build final URL with parameters
-                    const result = updateRequestUrl(catIndex, endpointIndex);
-                    requestUrl = result.url;
-                    const res = await fetch(requestUrl, { method, headers: { 'Accept': '*/*' } });
-                    await handleResponse(res, catIndex, endpointIndex, start);
+                    reqUrl = updateRequestUrl(catIdx, endpointIdx);
+                    const res = await fetch(reqUrl, { method: upperMethod, headers: { 'Accept': '*/*' } });
+                    await handleApiResponse(res, catIdx, endpointIdx, start);
                 }
             } catch (err) {
-                contentDiv.innerHTML = `<div class="text-red-600 p-4 text-center">${err.message}</div>`;
-                showToast('Request failed', 'error');
+                if (contentDiv) contentDiv.innerHTML = `<div class="text-rose-600 p-3 font-semibold text-center">${err.message || 'Terjadi kesalahan jaringan'}</div>`;
+                if (statusBadge) {
+                    statusBadge.className = 'font-bold text-rose-600 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded text-[11px]';
+                    statusBadge.textContent = 'Error';
+                }
+                showToast('Request API gagal', 'error');
             }
         };
 
-        async function handleResponse(res, catIndex, endpointIndex, start) {
-            const timeSpan = document.getElementById(`response-time-${catIndex}-${endpointIndex}`);
-            const typeBadge = document.getElementById(`content-type-${catIndex}-${endpointIndex}`);
-            const contentDiv = document.getElementById(`response-content-${catIndex}-${endpointIndex}`);
-            const time = Date.now() - start;
-            timeSpan.textContent = time + 'ms';
-            const contentType = res.headers.get('content-type') || '';
-            typeBadge.textContent = contentType.split(';')[0];
+        async function handleApiResponse(res, catIdx, endpointIdx, start) {
+            const timeSpan = document.getElementById(`response-time-${catIdx}-${endpointIdx}`);
+            const statusBadge = document.getElementById(`response-status-${catIdx}-${endpointIdx}`);
+            const contentDiv = document.getElementById(`response-content-${catIdx}-${endpointIdx}`);
 
-            const currentCategory = originalCategories[catIndex];
-            const isMusicCategory = currentCategory?.name?.toLowerCase() === 'music';
-            const isAnimeCategory = currentCategory?.name?.toLowerCase() === 'anime streaming' || currentCategory?.name?.toLowerCase() === 'anime';
+            const duration = Date.now() - start;
+            if (timeSpan) timeSpan.textContent = `${duration}ms`;
+
+            if (statusBadge) {
+                if (res.ok) {
+                    statusBadge.className = 'font-bold text-emerald-600 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded text-[11px]';
+                    statusBadge.textContent = `${res.status} OK`;
+                } else {
+                    statusBadge.className = 'font-bold text-rose-600 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded text-[11px]';
+                    statusBadge.textContent = `${res.status} Error`;
+                }
+            }
+
+            const contentType = res.headers.get('content-type') || '';
+            const category = originalCategories[catIdx];
+            const isMusicCategory = category?.name?.toLowerCase() === 'music';
 
             if (contentType.includes('json')) {
                 const json = await res.json();
                 const rawJsonText = JSON.stringify(json, null, 2);
                 const tracks = extractPlayableTracks(json);
-                const animeStreamData = extractAnimeStreamData(json);
+                const animeData = extractAnimeStreamData(json);
 
                 if (tracks.length > 0) {
-                    renderMusicPlayerCard(tracks, catIndex, endpointIndex, json, rawJsonText, contentDiv);
-                } else if (animeStreamData) {
-                    renderAnimePlayerCard(animeStreamData, catIndex, endpointIndex, json, rawJsonText, contentDiv);
-                } else if (isMusicCategory) {
-                    // Music category but no playable audio URL returned (e.g. lyrics, video search, album, or error)
-                    contentDiv.innerHTML = `
-                        <div class="w-full">
-                            <div class="mb-3 p-3 bg-amber-50 border border-amber-200 rounded-lg flex items-center gap-2.5 text-xs text-amber-800">
-                                <i class="fas fa-info-circle text-amber-600 text-sm flex-shrink-0"></i>
-                                <span>Preview audio tidak tersedia untuk endpoint ini.</span>
-                            </div>
-                            <pre class="text-xs overflow-auto max-h-96 bg-gray-100 p-3 rounded" id="raw-json-${catIndex}-${endpointIndex}">${rawJsonText}</pre>
-                        </div>
-                    `;
+                    renderMusicPlayerCard(tracks, catIdx, endpointIdx, json, rawJsonText, contentDiv);
+                } else if (animeData) {
+                    renderAnimePlayerCard(animeData, catIdx, endpointIdx, json, rawJsonText, contentDiv);
                 } else {
-                    contentDiv.innerHTML = `<pre class="text-xs overflow-auto max-h-96 bg-gray-100 p-3 rounded" id="raw-json-${catIndex}-${endpointIndex}">${rawJsonText}</pre>`;
+                    contentDiv.innerHTML = `<pre class="w-full text-[11px] font-mono text-slate-800 max-h-96 overflow-auto p-2 bg-white rounded-lg border border-slate-200 select-all">${escapeHtml(rawJsonText)}</pre>`;
                 }
             } else if (contentType.includes('image')) {
                 const blob = await res.blob();
                 const imgUrl = URL.createObjectURL(blob);
-                contentDiv.innerHTML = `<img src="${imgUrl}" class="max-h-64 rounded shadow">`;
+                contentDiv.innerHTML = `
+                    <div class="text-center">
+                        <img src="${imgUrl}" class="max-h-72 rounded-xl shadow-sm border border-slate-200 mx-auto">
+                        <a href="${imgUrl}" download="putz-api-result.png" class="inline-flex items-center gap-1.5 mt-2 text-xs font-bold text-brand-600 hover:text-brand-700">
+                            <i class="fas fa-download"></i> Unduh Gambar
+                        </a>
+                    </div>
+                `;
             } else {
                 const text = await res.text();
-                contentDiv.innerHTML = `<pre class="text-xs overflow-auto max-h-96 bg-gray-100 p-3 rounded">${text}</pre>`;
+                contentDiv.innerHTML = `<pre class="w-full text-[11px] font-mono text-slate-800 max-h-96 overflow-auto p-2 bg-white rounded-lg border border-slate-200 select-all">${escapeHtml(text)}</pre>`;
             }
+
             if (res.ok) {
-                showToast('Request succeeded', 'success');
+                showToast('Request berhasil', 'success');
             } else {
-                showToast(`HTTP ${res.status}`, 'error');
+                showToast(`HTTP Status ${res.status}`, 'error');
             }
         }
 
-        // ==================== MUSIC TRACK EXTRACTOR ====================
+        function copyResponseContent(catIdx, endpointIdx) {
+            const div = document.getElementById(`response-content-${catIdx}-${endpointIdx}`);
+            if (div) {
+                copyTextToClipboard(div.innerText, 'Konten Response Disalin');
+            }
+        }
+
+        // ==================== MUSIC TRACK EXTRACTOR & PLAYER ====================
         function extractPlayableTracks(json) {
             if (!json || typeof json !== 'object') return [];
             const root = json.result !== undefined ? json.result : (json.data !== undefined ? json.data : json);
@@ -994,14 +1359,12 @@
                 if (typeof url !== 'string') return false;
                 const trimmed = url.trim();
                 if (!trimmed.startsWith('http://') && !trimmed.startsWith('https://')) return false;
-                // Exclude obvious image/html urls
                 if (/\.(jpe?g|png|gif|webp|svg|html)$/i.test(trimmed)) return false;
                 return true;
             }
 
             function processItem(item) {
                 if (!item || typeof item !== 'object') return;
-
                 let audioUrl = null;
                 if (isValidAudioUrl(item.preview)) audioUrl = item.preview;
                 else if (isValidAudioUrl(item.preview_url)) audioUrl = item.preview_url;
@@ -1012,410 +1375,142 @@
                 else if (isValidAudioUrl(item.link_audio)) audioUrl = item.link_audio;
 
                 if (audioUrl) {
-                    const title = item.title || item.title_short || item.track_name || item.name || "Judul Lagu";
-                    let artistName = "Artis Musik";
-                    let artistPic = null;
-                    if (item.artist && typeof item.artist === 'object') {
-                        artistName = item.artist.name || artistName;
-                        artistPic = item.artist.picture_medium || item.artist.picture || item.artist.picture_big;
-                    } else if (typeof item.artist === 'string') {
-                        artistName = item.artist;
-                    } else if (item.artist_name) {
-                        artistName = item.artist_name;
-                    }
-
-                    let albumTitle = "";
-                    let cover = null;
-                    if (item.album && typeof item.album === 'object') {
-                        albumTitle = item.album.title || "";
-                        cover = item.album.cover_medium || item.album.cover || item.album.cover_xl || item.album.cover_big;
-                    } else if (typeof item.album === 'string') {
-                        albumTitle = item.album;
-                    } else if (item.album_name) {
-                        albumTitle = item.album_name;
-                    }
-                    if (!cover && artistPic) cover = artistPic;
-                    if (!cover && item.cover) cover = item.cover;
-                    if (!cover && item.picture) cover = item.picture;
-                    if (!cover && item.thumbnail) cover = item.thumbnail;
-
-                    const durationFormatted = item.duration_formatted || (item.duration ? formatDuration(item.duration) : "00:30");
-                    const durationSeconds = typeof item.duration === 'number' ? item.duration : (item.duration_seconds || 30);
-
+                    const title = item.title || item.title_short || item.track_name || item.name || "Track Audio";
+                    let artist = item.artist?.name || item.artist || item.artist_name || "Putz Music";
+                    let cover = item.album?.cover_medium || item.album?.cover || item.cover || item.picture || item.thumbnail || "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=200&auto=format&fit=crop&q=60";
                     tracks.push({
-                        id: item.id || 'track-' + Math.random().toString(36).substr(2, 9),
-                        title: title,
-                        artist: artistName,
-                        album: albumTitle,
-                        cover: cover || "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=200&auto=format&fit=crop&q=60",
-                        audioUrl: audioUrl,
-                        durationFormatted: durationFormatted,
-                        durationSeconds: durationSeconds,
-                        link: item.link || null
+                        id: item.id || 'trk-' + Math.random().toString(36).substr(2, 7),
+                        title,
+                        artist,
+                        album: item.album?.title || item.album || '',
+                        cover,
+                        audioUrl,
+                        durationFormatted: item.duration_formatted || (item.duration ? formatDuration(item.duration) : "00:30"),
+                        durationSeconds: typeof item.duration === 'number' ? item.duration : 30
                     });
                 }
             }
 
             if (Array.isArray(root)) {
-                root.forEach(item => {
-                    processItem(item);
-                    if (Array.isArray(item.top_tracks)) {
-                        item.top_tracks.forEach(tt => {
-                            processItem({
-                                ...tt,
-                                artist: item.name || item.artist,
-                                cover: item.picture_medium || item.picture || item.picture_xl
-                            });
-                        });
-                    }
-                });
+                root.forEach(item => processItem(item));
             } else if (root && typeof root === 'object') {
                 processItem(root);
-                if (Array.isArray(root.tracks)) {
-                    root.tracks.forEach(t => processItem(t));
-                }
-                if (Array.isArray(root.top_tracks)) {
-                    root.top_tracks.forEach(t => processItem(t));
-                }
+                if (Array.isArray(root.tracks)) root.tracks.forEach(t => processItem(t));
+                if (Array.isArray(root.top_tracks)) root.top_tracks.forEach(t => processItem(t));
             }
-
             return tracks;
         }
 
-        // ==================== ANIME STREAM / PLAYER EXTRACTOR ====================
         function extractAnimeStreamData(json) {
             if (!json || typeof json !== 'object') return null;
             const res = json.result || json;
-            
-            // Check if stream iframe / video URL exists
-            let iframeUrl = null;
-            let title = json.title || res.title || "Anime Stream";
-            let mirrors = [];
-            let downloads = [];
-            let navigation = null;
-
-            if (json.stream_url) iframeUrl = json.stream_url;
-            else if (res.stream && res.stream.iframe_url) iframeUrl = res.stream.iframe_url;
-            else if (res.stream_url) iframeUrl = res.stream_url;
-            else if (res.iframe) iframeUrl = res.iframe;
-
-            if (json.mirrors && Array.isArray(json.mirrors)) mirrors = json.mirrors;
-            else if (res.stream && Array.isArray(res.stream.mirrors)) mirrors = res.stream.mirrors;
-            else if (res.mirrors && Array.isArray(res.mirrors)) mirrors = res.mirrors;
-
-            if (json.downloads && Array.isArray(json.downloads)) downloads = json.downloads;
-            else if (res.downloads && Array.isArray(res.downloads)) downloads = res.downloads;
-
-            if (json.navigation) navigation = json.navigation;
-            else if (res.navigation) navigation = res.navigation;
-
+            let iframeUrl = json.stream_url || res.stream?.iframe_url || res.stream_url || res.iframe;
+            let mirrors = json.mirrors || res.stream?.mirrors || res.mirrors || [];
+            let downloads = json.downloads || res.downloads || [];
             if (iframeUrl || mirrors.length > 0 || downloads.length > 0) {
                 return {
-                    title,
+                    title: json.title || res.title || "Anime Episode",
                     iframeUrl,
                     mirrors,
                     downloads,
-                    navigation
+                    navigation: json.navigation || res.navigation
                 };
             }
             return null;
         }
 
-        function renderAnimePlayerCard(data, catIndex, endpointIndex, json, rawJsonText, container) {
-            const epKey = `anime-${catIndex}-${endpointIndex}`;
-            
-            let downloadHtml = '';
-            if (data.downloads && data.downloads.length > 0) {
-                downloadHtml = `
-                    <div class="mt-4 pt-3 border-t border-gray-100">
-                        <h5 class="text-xs font-semibold text-gray-800 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                            <i class="fas fa-download text-rose-600"></i> Link Download Episode
-                        </h5>
-                        <div class="space-y-2">
-                            ${data.downloads.map(dl => `
-                                <div class="bg-gray-50 p-2.5 rounded-lg border border-gray-200">
-                                    <div class="flex items-center justify-between mb-1.5">
-                                        <span class="text-xs font-bold text-gray-800">${dl.quality}</span>
-                                        <span class="text-[11px] text-gray-500 font-mono">${dl.size || ''}</span>
-                                    </div>
-                                    <div class="flex flex-wrap gap-1.5">
-                                        ${(dl.links || []).map(lnk => `
-                                            <a href="${lnk.url}" target="_blank" rel="noopener noreferrer" 
-                                               class="text-[11px] px-2 py-1 rounded bg-white hover:bg-rose-50 border border-gray-200 hover:border-rose-300 text-rose-700 font-medium transition-all inline-flex items-center gap-1">
-                                                <i class="fas fa-external-link-alt text-[9px]"></i> ${lnk.host}
-                                            </a>
-                                        `).join('')}
-                                    </div>
-                                </div>
-                            `).join('')}
-                        </div>
-                    </div>
-                `;
-            }
-
-            let navHtml = '';
-            if (data.navigation) {
-                navHtml = `
-                    <div class="flex items-center justify-between pt-2 border-t border-gray-100 text-xs">
-                        ${data.navigation.prev_episode_url ? `
-                            <button type="button" onclick="loadAnimeEpisodeByUrl('${data.navigation.prev_episode_url}', ${catIndex}, ${endpointIndex})" class="px-2.5 py-1 rounded bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium flex items-center gap-1">
-                                <i class="fas fa-step-backward"></i> Episode Sebelumnya
-                            </button>
-                        ` : '<span class="text-gray-300 text-xs">Episode Awal</span>'}
-                        ${data.navigation.next_episode_url ? `
-                            <button type="button" onclick="loadAnimeEpisodeByUrl('${data.navigation.next_episode_url}', ${catIndex}, ${endpointIndex})" class="px-2.5 py-1 rounded bg-rose-600 hover:bg-rose-700 text-white font-medium flex items-center gap-1">
-                                Episode Berikutnya <i class="fas fa-step-forward"></i>
-                            </button>
-                        ` : '<span class="text-gray-300 text-xs">Episode Terakhir</span>'}
-                    </div>
-                `;
-            }
-
+        function renderAnimePlayerCard(data, catIdx, endpointIdx, json, rawJsonText, container) {
             container.innerHTML = `
-                <div class="w-full">
-                    <!-- Tab Switcher -->
-                    <div class="flex items-center gap-2 mb-3 border-b border-gray-200 pb-2">
-                        <button type="button" onclick="switchAnimeViewTab('${epKey}', 'player')" id="tab-btn-player-${epKey}"
-                            class="text-xs font-medium px-3 py-1.5 rounded-lg bg-rose-600 text-white flex items-center gap-1.5 shadow-sm transition-all">
-                            <i class="fas fa-tv"></i> Video Player
-                        </button>
-                        <button type="button" onclick="switchAnimeViewTab('${epKey}', 'json')" id="tab-btn-json-${epKey}"
-                            class="text-xs font-medium px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 flex items-center gap-1.5 transition-all">
-                            <i class="fas fa-code"></i> Raw JSON
-                        </button>
-                    </div>
-
-                    <!-- Player View -->
-                    <div id="player-view-${epKey}" class="space-y-3">
-                        <div class="bg-white border border-gray-200 rounded-xl p-4 shadow-sm">
-                            <h4 class="text-sm font-bold text-gray-900 mb-2 truncate">${data.title}</h4>
-                            
-                            ${data.iframeUrl ? `
-                                <div class="relative w-full aspect-video bg-black rounded-lg overflow-hidden shadow-inner mb-3">
-                                    <iframe src="${data.iframeUrl}" class="w-full h-full border-0" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
-                                </div>
-                            ` : `
-                                <div class="p-4 bg-gray-50 border border-gray-200 rounded-lg text-center text-xs text-gray-500 mb-3">
-                                    <i class="fas fa-film text-xl text-gray-400 mb-1 block"></i>
-                                    Pilih salah satu server mirror atau link download di bawah untuk menonton episode ini.
-                                </div>
-                            `}
-
-                            ${data.mirrors && data.mirrors.length > 0 ? `
-                                <div class="mb-3">
-                                    <span class="text-[11px] font-semibold text-gray-500 uppercase tracking-wider block mb-1.5">Server Stream Mirror:</span>
-                                    <div class="flex flex-wrap gap-1.5">
-                                        ${data.mirrors.map(m => `
-                                            <span class="text-[11px] px-2 py-1 bg-gray-100 text-gray-700 rounded border border-gray-200 font-medium">
-                                                <i class="fas fa-server text-[9px] text-gray-400 mr-1"></i>${m.server}
-                                            </span>
-                                        `).join('')}
-                                    </div>
-                                </div>
-                            ` : ''}
-
-                            ${navHtml}
-                            ${downloadHtml}
+                <div class="w-full space-y-3">
+                    <h5 class="font-bold text-sm text-slate-900 truncate">${data.title}</h5>
+                    ${data.iframeUrl ? `
+                        <div class="relative w-full aspect-video bg-black rounded-xl overflow-hidden shadow-inner">
+                            <iframe src="${data.iframeUrl}" class="w-full h-full border-0" allowfullscreen allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"></iframe>
                         </div>
-                    </div>
-
-                    <!-- Raw JSON View -->
-                    <div id="json-view-${epKey}" class="hidden">
-                        <pre class="text-xs overflow-auto max-h-96 bg-gray-100 p-3 rounded" id="raw-json-${catIndex}-${endpointIndex}">${rawJsonText}</pre>
-                    </div>
+                    ` : `
+                        <div class="p-4 bg-white border border-slate-200 rounded-xl text-center text-xs text-slate-500">
+                            Pilih server mirror atau link download di bawah untuk memutar video.
+                        </div>
+                    `}
+                    ${data.downloads && data.downloads.length > 0 ? `
+                        <div class="space-y-1.5 pt-2">
+                            <span class="text-[11px] font-bold text-slate-600 uppercase tracking-wider block">Link Download:</span>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${data.downloads.map(dl => `
+                                    <span class="text-xs bg-white border border-slate-200 px-2 py-1 rounded-lg text-slate-700 font-semibold">${dl.quality}</span>
+                                `).join('')}
+                            </div>
+                        </div>
+                    ` : ''}
                 </div>
             `;
         }
 
-        function switchAnimeViewTab(epKey, tab) {
-            const playerView = document.getElementById(`player-view-${epKey}`);
-            const jsonView = document.getElementById(`json-view-${epKey}`);
-            const tabPlayer = document.getElementById(`tab-btn-player-${epKey}`);
-            const tabJson = document.getElementById(`tab-btn-json-${epKey}`);
-            if (!playerView || !jsonView) return;
-
-            if (tab === 'player') {
-                playerView.classList.remove('hidden');
-                jsonView.classList.add('hidden');
-                tabPlayer.className = 'text-xs font-medium px-3 py-1.5 rounded-lg bg-rose-600 text-white flex items-center gap-1.5 shadow-sm transition-all';
-                tabJson.className = 'text-xs font-medium px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 flex items-center gap-1.5 transition-all';
-            } else {
-                playerView.classList.add('hidden');
-                jsonView.classList.remove('hidden');
-                tabJson.className = 'text-xs font-medium px-3 py-1.5 rounded-lg bg-rose-600 text-white flex items-center gap-1.5 shadow-sm transition-all';
-                tabPlayer.className = 'text-xs font-medium px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 flex items-center gap-1.5 transition-all';
-            }
-        }
-
-        function loadAnimeEpisodeByUrl(targetUrl, catIndex, endpointIndex) {
-            const epInput = document.querySelector(`#input-${catIndex}-${endpointIndex}-url`) || document.querySelector(`#input-${catIndex}-${endpointIndex}-query`);
-            if (epInput) {
-                epInput.value = targetUrl;
-                executeEndpoint(catIndex, endpointIndex);
-            }
-        }
-
-        function formatDuration(sec) {
-            if (!sec || isNaN(sec)) return "00:30";
-            const m = Math.floor(sec / 60);
-            const s = Math.floor(sec % 60);
-            return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
-        }
-
-        // ==================== IN-RESPONSE MUSIC PLAYER RENDERER ====================
         const endpointTrackRegistry = {};
 
-        function renderMusicPlayerCard(tracks, catIndex, endpointIndex, json, rawJsonText, container) {
-            const epKey = `${catIndex}-${endpointIndex}`;
+        function renderMusicPlayerCard(tracks, catIdx, endpointIdx, json, rawJsonText, container) {
+            const epKey = `${catIdx}-${endpointIdx}`;
             endpointTrackRegistry[epKey] = tracks;
+            const initTrack = tracks[0];
 
-            const initialTrack = tracks[0];
-            const hasMultiple = tracks.length > 1;
-
-            let tracklistHtml = '';
-            if (hasMultiple) {
-                tracklistHtml = `
-                    <div class="mt-4 pt-4 border-t border-gray-100">
-                        <div class="flex items-center justify-between mb-2.5">
-                            <span class="text-xs font-semibold text-gray-700 uppercase tracking-wider flex items-center gap-1.5">
-                                <i class="fas fa-list-ol text-purple-600"></i> Playlist (${tracks.length} Lagu)
-                            </span>
-                            <span class="text-[11px] text-gray-400">Klik lagu untuk memutar</span>
+            container.innerHTML = `
+                <div class="w-full space-y-3">
+                    <div class="bg-gradient-to-br from-brand-50/70 via-white to-slate-50 border border-brand-100 rounded-xl p-3.5 shadow-xs">
+                        <div class="flex items-center gap-3 mb-3">
+                            <img id="card-cover-${epKey}" src="${initTrack.cover}" class="w-14 h-14 rounded-xl object-cover border border-brand-100 shadow-xs">
+                            <div class="min-w-0 flex-1">
+                                <span class="text-[10px] font-bold bg-brand-100 text-brand-700 px-2 py-0.5 rounded-full">Audio Preview</span>
+                                <h5 id="card-title-${epKey}" class="text-xs sm:text-sm font-bold text-slate-900 truncate mt-0.5">${initTrack.title}</h5>
+                                <p id="card-artist-${epKey}" class="text-xs text-slate-500 truncate">${initTrack.artist}</p>
+                            </div>
                         </div>
-                        <div class="space-y-1.5 max-h-60 overflow-y-auto pr-1" id="tracklist-container-${epKey}">
+
+                        <!-- Progress Scrubber -->
+                        <div class="space-y-1 mb-2.5">
+                            <input type="range" id="card-seek-${epKey}" min="0" max="100" value="0" step="0.1" 
+                                   oninput="MusicPlayer.handleCardSeek(event, ${catIdx}, ${endpointIdx})" 
+                                   class="music-range-slider">
+                            <div class="flex justify-between text-[10px] font-mono text-slate-400">
+                                <span id="card-cur-time-${epKey}">00:00</span>
+                                <span id="card-dur-time-${epKey}">${initTrack.durationFormatted}</span>
+                            </div>
+                        </div>
+
+                        <!-- Playback Controls -->
+                        <div class="flex items-center justify-center gap-3">
+                            <button type="button" onclick="MusicPlayer.prev()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-brand-50 text-slate-700 flex items-center justify-center active:scale-95">
+                                <i class="fas fa-backward-step text-xs"></i>
+                            </button>
+                            <button type="button" id="card-playbtn-${epKey}" onclick="MusicPlayer.playFromEndpoint(${catIdx}, ${endpointIdx}, 0, true)" 
+                                    class="w-10 h-10 rounded-full bg-brand-600 hover:bg-brand-700 text-white flex items-center justify-center shadow-md active:scale-95">
+                                <i class="fas fa-play text-xs ml-0.5" id="card-playicon-${epKey}"></i>
+                            </button>
+                            <button type="button" onclick="MusicPlayer.next()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-brand-50 text-slate-700 flex items-center justify-center active:scale-95">
+                                <i class="fas fa-forward-step text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    ${tracks.length > 1 ? `
+                        <div class="space-y-1.5 max-h-48 overflow-y-auto pr-1">
+                            <span class="text-[11px] font-bold text-slate-600 block mb-1">Playlist (${tracks.length} Lagu):</span>
                             ${tracks.map((t, idx) => `
-                                <div id="track-item-${epKey}-${idx}" 
-                                     onclick="MusicPlayer.playFromEndpoint(${catIndex}, ${endpointIndex}, ${idx})"
-                                     class="track-row-hover flex items-center justify-between p-2 rounded-lg border border-transparent cursor-pointer transition-all ${idx === 0 ? 'bg-purple-50/50' : 'bg-gray-50/70'}">
-                                    <div class="flex items-center gap-2.5 min-w-0">
-                                        <span class="text-xs font-mono text-gray-400 w-5 text-center flex-shrink-0" id="track-num-${epKey}-${idx}">${idx + 1}</span>
-                                        <img src="${t.cover}" alt="Cover" class="w-8 h-8 rounded object-cover flex-shrink-0 border border-gray-200">
-                                        <div class="min-w-0">
-                                            <p class="text-xs font-medium text-gray-900 truncate" id="track-title-${epKey}-${idx}">${t.title}</p>
-                                            <p class="text-[11px] text-gray-500 truncate">${t.artist}</p>
-                                        </div>
+                                <div onclick="MusicPlayer.playFromEndpoint(${catIdx}, ${endpointIdx}, ${idx})" 
+                                     class="flex items-center justify-between p-2 rounded-lg bg-white border border-slate-200/80 hover:border-brand-300 cursor-pointer text-xs">
+                                    <div class="flex items-center gap-2 truncate pr-2">
+                                        <span class="font-mono text-slate-400 text-[11px] w-4">${idx + 1}</span>
+                                        <span class="font-medium text-slate-800 truncate">${t.title} - ${t.artist}</span>
                                     </div>
-                                    <div class="flex items-center gap-2 flex-shrink-0 ml-2">
-                                        <span class="text-[11px] font-mono text-gray-400">${t.durationFormatted}</span>
-                                        <button type="button" class="w-7 h-7 rounded-full bg-purple-100 hover:bg-purple-600 text-purple-700 hover:text-white flex items-center justify-center transition-colors text-xs" id="track-playbtn-${epKey}-${idx}" title="Putar lagu ini">
-                                            <i class="fas fa-play ml-0.5"></i>
-                                        </button>
-                                    </div>
+                                    <i class="fas fa-play text-[10px] text-brand-600"></i>
                                 </div>
                             `).join('')}
                         </div>
-                    </div>
-                `;
-            }
-
-            container.innerHTML = `
-                <div class="w-full">
-                    <!-- Tab Switcher (Music Player vs Raw JSON) -->
-                    <div class="flex items-center gap-2 mb-3 border-b border-gray-200 pb-2">
-                        <button type="button" onclick="MusicPlayer.switchViewTab('${epKey}', 'player')" id="tab-btn-player-${epKey}"
-                            class="text-xs font-medium px-3 py-1.5 rounded-lg bg-purple-600 text-white flex items-center gap-1.5 shadow-sm transition-all">
-                            <i class="fas fa-play-circle"></i> Music Player <span class="bg-purple-700 text-white px-1.5 py-0.2 rounded-full text-[10px]">${tracks.length}</span>
-                        </button>
-                        <button type="button" onclick="MusicPlayer.switchViewTab('${epKey}', 'json')" id="tab-btn-json-${epKey}"
-                            class="text-xs font-medium px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 flex items-center gap-1.5 transition-all">
-                            <i class="fas fa-code"></i> Raw JSON
-                        </button>
-                    </div>
-
-                    <!-- Player View -->
-                    <div id="player-view-${epKey}" class="space-y-3">
-                        <!-- Main Active Track Card -->
-                        <div class="bg-gradient-to-br from-purple-50/70 via-white to-gray-50 border border-purple-100 rounded-xl p-4 shadow-sm">
-                            <div class="flex items-center gap-3.5 mb-3.5">
-                                <div class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden shadow-sm flex-shrink-0 bg-gray-100 border border-purple-100">
-                                    <img id="card-cover-${epKey}" src="${initialTrack.cover}" alt="Cover" class="w-full h-full object-cover">
-                                    <div id="card-eq-${epKey}" class="absolute inset-0 bg-black/40 flex items-center justify-center hidden">
-                                        <div class="eq-container eq-playing">
-                                            <div class="eq-bar bg-white"></div>
-                                            <div class="eq-bar bg-white"></div>
-                                            <div class="eq-bar bg-white"></div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="min-w-0 flex-1">
-                                    <div class="flex items-center gap-2 mb-1">
-                                        <span class="inline-flex items-center gap-1 text-[10px] font-semibold bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full">
-                                            <span class="w-1.5 h-1.5 rounded-full bg-purple-600 animate-ping"></span> Audio Preview (30s)
-                                        </span>
-                                    </div>
-                                    <h4 id="card-title-${epKey}" class="text-sm sm:text-base font-bold text-gray-900 truncate leading-snug">${initialTrack.title}</h4>
-                                    <p id="card-artist-${epKey}" class="text-xs text-gray-600 truncate mt-0.5">${initialTrack.artist}</p>
-                                    <p id="card-album-${epKey}" class="text-[11px] text-gray-400 truncate mt-0.5">${initialTrack.album || ''}</p>
-                                </div>
-                            </div>
-
-                            <!-- Progress Bar & Timestamps -->
-                            <div class="space-y-1 mb-3">
-                                <input type="range" id="card-seek-${epKey}" min="0" max="100" value="0" step="0.1" 
-                                    oninput="MusicPlayer.handleCardSeek(event, ${catIndex}, ${endpointIndex})"
-                                    class="music-range-slider" title="Geser untuk mengatur waktu audio">
-                                <div class="flex justify-between items-center text-[11px] font-mono text-gray-500 px-0.5">
-                                    <span id="card-cur-time-${epKey}">00:00</span>
-                                    <span id="card-dur-time-${epKey}">${initialTrack.durationFormatted}</span>
-                                </div>
-                            </div>
-
-                            <!-- Control Buttons -->
-                            <div class="flex items-center justify-between pt-1">
-                                <!-- Volume Slider (Desktop/Tablet) -->
-                                <div class="flex items-center gap-1.5 w-24">
-                                    <button type="button" onclick="MusicPlayer.toggleMute()" class="text-gray-500 hover:text-purple-700 text-xs p-1" title="Mute / Unmute">
-                                        <i class="fas fa-volume-high" id="card-volume-icon-${epKey}"></i>
-                                    </button>
-                                    <input type="range" min="0" max="1" step="0.01" value="0.8" 
-                                        oninput="MusicPlayer.setVolume(parseFloat(this.value))"
-                                        class="music-range-slider w-16" id="card-volume-slider-${epKey}" title="Volume audio">
-                                </div>
-
-                                <!-- Center Playback Controls -->
-                                <div class="flex items-center gap-2 sm:gap-3">
-                                    <button type="button" onclick="MusicPlayer.prev()" 
-                                        class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gray-100 hover:bg-purple-100 text-gray-700 hover:text-purple-700 flex items-center justify-center active:scale-95 transition-all" title="Lagu Sebelumnya">
-                                        <i class="fas fa-backward-step text-sm"></i>
-                                    </button>
-
-                                    <button type="button" id="card-playbtn-${epKey}" 
-                                        onclick="MusicPlayer.playFromEndpoint(${catIndex}, ${endpointIndex}, 0, true)"
-                                        class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-purple-600 hover:bg-purple-700 text-white flex items-center justify-center shadow-md hover:shadow-lg active:scale-95 transition-all" title="Putar / Jeda Audio">
-                                        <i class="fas fa-play text-base ml-0.5" id="card-playicon-${epKey}"></i>
-                                    </button>
-
-                                    <button type="button" onclick="MusicPlayer.next()" 
-                                        class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gray-100 hover:bg-purple-100 text-gray-700 hover:text-purple-700 flex items-center justify-center active:scale-95 transition-all" title="Lagu Berikutnya">
-                                        <i class="fas fa-forward-step text-sm"></i>
-                                    </button>
-                                </div>
-
-                                <!-- Quick Actions (Copy Link / Link) -->
-                                <div class="flex items-center justify-end gap-1 w-24">
-                                    ${initialTrack.link ? `
-                                        <a href="${initialTrack.link}" target="_blank" rel="noopener noreferrer" 
-                                            class="text-xs text-purple-600 hover:text-purple-800 p-1.5 rounded-lg hover:bg-purple-50 transition-colors" title="Buka di Deezer">
-                                            <i class="fas fa-arrow-up-right-from-square"></i>
-                                        </a>
-                                    ` : ''}
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Playlist Section -->
-                        ${tracklistHtml}
-                    </div>
-
-                    <!-- Raw JSON View (Hidden by default) -->
-                    <div id="json-view-${epKey}" class="hidden">
-                        <pre class="text-xs overflow-auto max-h-96 bg-gray-100 p-3 rounded" id="raw-json-${catIndex}-${endpointIndex}">${rawJsonText}</pre>
-                    </div>
+                    ` : ''}
                 </div>
             `;
         }
 
-        // ==================== GLOBAL HTML5 MUSIC PLAYER ENGINE ====================
+        // ==================== GLOBAL AUDIO PLAYER ENGINE ====================
         const MusicPlayer = (function() {
             const audio = new Audio();
             audio.preload = "metadata";
@@ -1425,8 +1520,6 @@
                 currentIndex: 0,
                 currentTrack: null,
                 isPlaying: false,
-                duration: 30,
-                currentTime: 0,
                 volume: 0.8,
                 isMuted: false,
                 activeEndpointKey: null
@@ -1434,184 +1527,118 @@
 
             audio.volume = state.volume;
 
-            // Audio Events
-            audio.addEventListener('play', () => {
-                state.isPlaying = true;
-                updateUIs();
-            });
-
-            audio.addEventListener('pause', () => {
-                state.isPlaying = false;
-                updateUIs();
-            });
-
+            audio.addEventListener('play', () => { state.isPlaying = true; updateUIs(); });
+            audio.addEventListener('pause', () => { state.isPlaying = false; updateUIs(); });
             audio.addEventListener('timeupdate', () => {
-                state.currentTime = audio.currentTime || 0;
-                const maxDur = Math.min(audio.duration || state.currentTrack?.durationSeconds || 30, 30);
-                state.duration = maxDur;
-                
-                // Enforce 30-second preview ceiling
-                if (state.currentTime >= maxDur) {
-                    audio.pause();
-                    audio.currentTime = 0;
-                    state.currentTime = 0;
-                    if (state.currentIndex < state.queue.length - 1) {
-                        playTrackIndex(state.currentIndex + 1);
-                    } else {
-                        state.isPlaying = false;
-                        updateUIs();
-                    }
-                } else {
-                    updateProgress();
+                const cur = audio.currentTime || 0;
+                const dur = Math.min(audio.duration || 30, 30);
+                const percent = (cur / dur) * 100 || 0;
+
+                const miniProg = document.getElementById('miniPlayerProgress');
+                if (miniProg) miniProg.style.width = percent + '%';
+
+                const miniCur = document.getElementById('miniCurrentTime');
+                if (miniCur) miniCur.textContent = formatDuration(cur);
+
+                if (state.activeEndpointKey) {
+                    const seek = document.getElementById(`card-seek-${state.activeEndpointKey}`);
+                    if (seek) seek.value = percent;
+                    const cCur = document.getElementById(`card-cur-time-${state.activeEndpointKey}`);
+                    if (cCur) cCur.textContent = formatDuration(cur);
                 }
             });
 
-            audio.addEventListener('loadedmetadata', () => {
-                state.duration = Math.min(audio.duration || state.currentTrack?.durationSeconds || 30, 30);
-                updateProgress();
-            });
+            audio.addEventListener('ended', () => { next(); });
 
-            audio.addEventListener('ended', () => {
-                if (state.currentIndex < state.queue.length - 1) {
-                    playTrackIndex(state.currentIndex + 1);
-                } else {
-                    state.isPlaying = false;
-                    updateUIs();
-                }
-            });
-
-            audio.addEventListener('error', (e) => {
-                console.warn("Audio load error:", e);
-                state.isPlaying = false;
-                updateUIs();
-                showToast("Audio stream tidak dapat dimuat", "error");
-            });
-
-            function playTrackIndex(index) {
-                if (!state.queue || !state.queue.length) return;
-                state.currentIndex = Math.max(0, Math.min(index, state.queue.length - 1));
-                state.currentTrack = state.queue[state.currentIndex];
-
-                if (state.currentTrack && state.currentTrack.audioUrl) {
-                    audio.src = state.currentTrack.audioUrl;
-                    showMiniPlayer();
-                    audio.play().catch(err => {
-                        console.log("Playback blocked or interrupted:", err);
-                        state.isPlaying = false;
-                        updateUIs();
-                    });
-                }
-                updateUIs();
-            }
-
-            function playFromEndpoint(catIndex, endpointIndex, trackIndex, isToggleIfSame = false) {
-                const epKey = `${catIndex}-${endpointIndex}`;
+            function playFromEndpoint(catIdx, endpointIdx, trackIdx = 0, toggle = false) {
+                const epKey = `${catIdx}-${endpointIdx}`;
                 const tracks = endpointTrackRegistry[epKey];
                 if (!tracks || !tracks.length) return;
 
-                if (state.activeEndpointKey === epKey && state.currentIndex === trackIndex && isToggleIfSame) {
+                if (toggle && state.activeEndpointKey === epKey && state.currentIndex === trackIdx) {
                     togglePlay();
                     return;
                 }
 
                 state.queue = tracks;
+                state.currentIndex = trackIdx;
                 state.activeEndpointKey = epKey;
-                playTrackIndex(trackIndex);
+                playCurrent();
+            }
+
+            function playCurrent() {
+                const track = state.queue[state.currentIndex];
+                if (!track) return;
+                state.currentTrack = track;
+                audio.src = track.audioUrl;
+                audio.play().catch(e => console.warn('Playback error:', e));
+                showMiniPlayer();
+                updateUIs();
             }
 
             function togglePlay() {
-                if (!state.currentTrack) {
-                    // Try to load from current active endpoint registry
-                    if (state.queue && state.queue.length > 0) {
-                        playTrackIndex(state.currentIndex || 0);
-                    }
+                if (!state.currentTrack && state.queue.length > 0) {
+                    playCurrent();
                     return;
                 }
-
-                if (audio.paused) {
-                    audio.play().catch(err => console.log("Play error:", err));
-                } else {
-                    audio.pause();
-                }
-            }
-
-            function prev() {
-                if (audio.currentTime > 3) {
-                    audio.currentTime = 0;
-                    return;
-                }
-                if (state.currentIndex > 0) {
-                    playTrackIndex(state.currentIndex - 1);
-                } else if (state.queue.length > 0) {
-                    playTrackIndex(state.queue.length - 1);
-                }
+                if (audio.paused) audio.play();
+                else audio.pause();
             }
 
             function next() {
-                if (state.currentIndex < state.queue.length - 1) {
-                    playTrackIndex(state.currentIndex + 1);
-                } else if (state.queue.length > 0) {
-                    playTrackIndex(0);
-                }
+                if (!state.queue.length) return;
+                state.currentIndex = (state.currentIndex + 1) % state.queue.length;
+                playCurrent();
             }
 
-            function handleCardSeek(e, catIndex, endpointIndex) {
-                const epKey = `${catIndex}-${endpointIndex}`;
-                const val = parseFloat(e.target.value);
-                const dur = audio.duration || state.duration || 30;
-                const newTime = (val / 100) * dur;
-                audio.currentTime = newTime;
-                state.currentTime = newTime;
-                updateProgress();
+            function prev() {
+                if (!state.queue.length) return;
+                state.currentIndex = (state.currentIndex - 1 + state.queue.length) % state.queue.length;
+                playCurrent();
+            }
+
+            function handleCardSeek(e, catIdx, endpointIdx) {
+                const percent = parseFloat(e.target.value);
+                const dur = Math.min(audio.duration || 30, 30);
+                audio.currentTime = (percent / 100) * dur;
             }
 
             function handleMiniBarClick(e) {
                 const rect = e.currentTarget.getBoundingClientRect();
                 const clickX = e.clientX - rect.left;
-                const percent = Math.max(0, Math.min(1, clickX / rect.width));
-                const dur = audio.duration || state.duration || 30;
+                const percent = clickX / rect.width;
+                const dur = Math.min(audio.duration || 30, 30);
                 audio.currentTime = percent * dur;
             }
 
-            function setVolume(val) {
-                state.volume = Math.max(0, Math.min(1, val));
+            function setVolume(v) {
+                state.volume = Math.max(0, Math.min(1, v));
                 audio.volume = state.volume;
-                state.isMuted = state.volume === 0;
-                updateVolumeUI();
             }
 
             function toggleMute() {
-                if (state.isMuted) {
-                    state.isMuted = false;
-                    audio.volume = state.volume > 0 ? state.volume : 0.8;
-                    state.volume = audio.volume;
-                } else {
-                    state.isMuted = true;
-                    audio.volume = 0;
-                }
-                updateVolumeUI();
+                state.isMuted = !state.isMuted;
+                audio.muted = state.isMuted;
             }
 
             function showMiniPlayer() {
                 const bar = document.getElementById('stickyMiniPlayer');
-                if (bar) bar.classList.add('active');
+                if (bar) bar.classList.remove('translate-y-full');
             }
 
             function closeMiniPlayer() {
-                audio.pause();
                 const bar = document.getElementById('stickyMiniPlayer');
-                if (bar) bar.classList.remove('active');
+                if (bar) bar.classList.add('translate-y-full');
+                audio.pause();
             }
 
-            function toggleQueueDrawer(show) {
+            function toggleQueueDrawer(forceOpen) {
                 const drawer = document.getElementById('musicQueueDrawer');
                 if (!drawer) return;
-                const isHidden = drawer.classList.contains('hidden');
-                const targetShow = show !== undefined ? show : isHidden;
-
-                if (targetShow) {
-                    renderQueueDrawer();
+                const shouldOpen = forceOpen !== undefined ? forceOpen : drawer.classList.contains('hidden');
+                if (shouldOpen) {
                     drawer.classList.remove('hidden');
+                    renderQueueDrawer();
                 } else {
                     drawer.classList.add('hidden');
                 }
@@ -1619,315 +1646,164 @@
 
             function renderQueueDrawer() {
                 const list = document.getElementById('queueDrawerList');
-                const countBadge = document.getElementById('queueDrawerCount');
-                if (!list || !countBadge) return;
+                const countEl = document.getElementById('queueDrawerCount');
+                if (!list) return;
+                if (countEl) countEl.textContent = `${state.queue.length} Lagu`;
 
-                countBadge.textContent = `${state.queue.length} Lagu`;
-                if (!state.queue.length) {
-                    list.innerHTML = `<p class="text-xs text-gray-400 text-center py-8">Belum ada lagu di antrean.</p>`;
-                    return;
-                }
-
-                list.innerHTML = state.queue.map((t, idx) => {
-                    const isActive = idx === state.currentIndex;
-                    return `
-                        <div onclick="MusicPlayer.playTrackIndexFromDrawer(${idx})" 
-                             class="flex items-center justify-between p-2.5 rounded-xl border ${isActive ? 'bg-purple-50 border-purple-300' : 'bg-gray-50 hover:bg-purple-50/50 border-transparent'} cursor-pointer transition-colors">
-                            <div class="flex items-center gap-3 min-w-0">
-                                <img src="${t.cover}" alt="Cover" class="w-10 h-10 rounded-lg object-cover flex-shrink-0 border border-gray-200">
-                                <div class="min-w-0">
-                                    <h6 class="text-xs font-semibold ${isActive ? 'text-purple-700' : 'text-gray-900'} truncate">${t.title}</h6>
-                                    <p class="text-[11px] text-gray-500 truncate">${t.artist}</p>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-2 flex-shrink-0 ml-2">
-                                <span class="text-[11px] font-mono text-gray-400">${t.durationFormatted}</span>
-                                <button type="button" class="w-8 h-8 rounded-full ${isActive && state.isPlaying ? 'bg-purple-600 text-white' : 'bg-purple-100 text-purple-700'} flex items-center justify-center text-xs">
-                                    <i class="fas ${isActive && state.isPlaying ? 'fa-pause' : 'fa-play'}"></i>
-                                </button>
+                list.innerHTML = state.queue.map((t, idx) => `
+                    <div onclick="MusicPlayer.playIndex(${idx})" 
+                         class="flex items-center justify-between p-2.5 rounded-xl border ${idx === state.currentIndex ? 'bg-brand-50 border-brand-300' : 'bg-slate-50 border-slate-200'} cursor-pointer">
+                        <div class="flex items-center gap-2.5 truncate">
+                            <img src="${t.cover}" class="w-8 h-8 rounded-lg object-cover">
+                            <div class="truncate text-xs">
+                                <h6 class="font-bold text-slate-900 truncate">${t.title}</h6>
+                                <p class="text-[11px] text-slate-500 truncate">${t.artist}</p>
                             </div>
                         </div>
-                    `;
-                }).join('');
-            }
-
-            function playTrackIndexFromDrawer(idx) {
-                playTrackIndex(idx);
-                renderQueueDrawer();
-            }
-
-            function switchViewTab(epKey, tab) {
-                const playerView = document.getElementById(`player-view-${epKey}`);
-                const jsonView = document.getElementById(`json-view-${epKey}`);
-                const tabPlayer = document.getElementById(`tab-btn-player-${epKey}`);
-                const tabJson = document.getElementById(`tab-btn-json-${epKey}`);
-                if (!playerView || !jsonView) return;
-
-                if (tab === 'player') {
-                    playerView.classList.remove('hidden');
-                    jsonView.classList.add('hidden');
-                    tabPlayer.className = 'text-xs font-medium px-3 py-1.5 rounded-lg bg-purple-600 text-white flex items-center gap-1.5 shadow-sm transition-all';
-                    tabJson.className = 'text-xs font-medium px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 flex items-center gap-1.5 transition-all';
-                } else {
-                    playerView.classList.add('hidden');
-                    jsonView.classList.remove('hidden');
-                    tabJson.className = 'text-xs font-medium px-3 py-1.5 rounded-lg bg-purple-600 text-white flex items-center gap-1.5 shadow-sm transition-all';
-                    tabPlayer.className = 'text-xs font-medium px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 flex items-center gap-1.5 transition-all';
-                }
-            }
-
-            function updateProgress() {
-                const cur = state.currentTime || 0;
-                const dur = state.duration || 30;
-                const percent = dur > 0 ? (cur / dur) * 100 : 0;
-
-                // 1. Mini Player Progress
-                const miniProg = document.getElementById('miniPlayerProgress');
-                if (miniProg) miniProg.style.width = `${percent}%`;
-
-                const miniCur = document.getElementById('miniCurrentTime');
-                if (miniCur) miniCur.textContent = formatDuration(cur);
-
-                const miniDur = document.getElementById('miniDuration');
-                if (miniDur) miniDur.textContent = formatDuration(dur);
-
-                // 2. Active Card Player Progress
-                if (state.activeEndpointKey) {
-                    const epKey = state.activeEndpointKey;
-                    const cardSeek = document.getElementById(`card-seek-${epKey}`);
-                    if (cardSeek) cardSeek.value = percent;
-
-                    const cardCur = document.getElementById(`card-cur-time-${epKey}`);
-                    if (cardCur) cardCur.textContent = formatDuration(cur);
-
-                    const cardDur = document.getElementById(`card-dur-time-${epKey}`);
-                    if (cardDur) cardDur.textContent = formatDuration(dur);
-                }
-            }
-
-            function updateVolumeUI() {
-                const vol = state.isMuted ? 0 : state.volume;
-                const isMute = state.isMuted || vol === 0;
-                const iconClass = isMute ? 'fa-volume-xmark' : (vol > 0.5 ? 'fa-volume-high' : 'fa-volume-low');
-
-                // Mini Player Volume
-                const miniVolIcon = document.getElementById('miniVolumeIcon');
-                if (miniVolIcon) miniVolIcon.className = `fas ${iconClass}`;
-
-                const miniVolSlider = document.getElementById('miniVolumeSlider');
-                if (miniVolSlider) miniVolSlider.value = vol;
-
-                // Card Players Volume
-                if (state.activeEndpointKey) {
-                    const epKey = state.activeEndpointKey;
-                    const cardVolIcon = document.getElementById(`card-volume-icon-${epKey}`);
-                    if (cardVolIcon) cardVolIcon.className = `fas ${iconClass}`;
-
-                    const cardVolSlider = document.getElementById(`card-volume-slider-${epKey}`);
-                    if (cardVolSlider) cardVolSlider.value = vol;
-                }
+                        <i class="fas ${idx === state.currentIndex && state.isPlaying ? 'fa-pause' : 'fa-play'} text-brand-600 text-xs"></i>
+                    </div>
+                `).join('');
             }
 
             function updateUIs() {
                 const track = state.currentTrack;
                 if (!track) return;
 
-                // --- 1. Update Mini Player ---
-                const miniCover = document.getElementById('miniPlayerCover');
-                if (miniCover && track.cover) miniCover.src = track.cover;
+                // Mini player
+                const mCover = document.getElementById('miniPlayerCover');
+                const mTitle = document.getElementById('miniPlayerTitle');
+                const mArtist = document.getElementById('miniPlayerArtist');
+                const mPlayIcon = document.getElementById('miniPlayPauseIcon');
+                const mEq = document.getElementById('miniPlayerEq');
+                const mBadge = document.getElementById('miniQueueBadge');
 
-                const miniTitle = document.getElementById('miniPlayerTitle');
-                if (miniTitle) miniTitle.textContent = track.title;
-
-                const miniArtist = document.getElementById('miniPlayerArtist');
-                if (miniArtist) miniArtist.textContent = track.artist;
-
-                const miniPlayIcon = document.getElementById('miniPlayPauseIcon');
-                if (miniPlayIcon) {
-                    miniPlayIcon.className = `fas ${state.isPlaying ? 'fa-pause' : 'fa-play'} text-sm ml-0.5`;
+                if (mCover) mCover.src = track.cover;
+                if (mTitle) mTitle.textContent = track.title;
+                if (mArtist) mArtist.textContent = track.artist;
+                if (mPlayIcon) mPlayIcon.className = `fas ${state.isPlaying ? 'fa-pause' : 'fa-play'} text-xs ml-0.5`;
+                if (mEq) {
+                    if (state.isPlaying) mEq.classList.remove('hidden');
+                    else mEq.classList.add('hidden');
                 }
+                if (mBadge) mBadge.textContent = state.queue.length;
 
-                const miniEq = document.getElementById('miniPlayerEq');
-                if (miniEq) {
-                    if (state.isPlaying) miniEq.classList.remove('hidden');
-                    else miniEq.classList.add('hidden');
-                }
-
-                const queueBadge = document.getElementById('miniQueueBadge');
-                if (queueBadge) queueBadge.textContent = state.queue.length;
-
-                // --- 2. Update Active Card Player ---
+                // Card player
                 if (state.activeEndpointKey) {
                     const epKey = state.activeEndpointKey;
-                    const cardCover = document.getElementById(`card-cover-${epKey}`);
-                    if (cardCover && track.cover) cardCover.src = track.cover;
+                    const cCover = document.getElementById(`card-cover-${epKey}`);
+                    const cTitle = document.getElementById(`card-title-${epKey}`);
+                    const cArtist = document.getElementById(`card-artist-${epKey}`);
+                    const cPlayIcon = document.getElementById(`card-playicon-${epKey}`);
 
-                    const cardTitle = document.getElementById(`card-title-${epKey}`);
-                    if (cardTitle) cardTitle.textContent = track.title;
-
-                    const cardArtist = document.getElementById(`card-artist-${epKey}`);
-                    if (cardArtist) cardArtist.textContent = track.artist;
-
-                    const cardAlbum = document.getElementById(`card-album-${epKey}`);
-                    if (cardAlbum) cardAlbum.textContent = track.album || '';
-
-                    const cardPlayIcon = document.getElementById(`card-playicon-${epKey}`);
-                    if (cardPlayIcon) {
-                        cardPlayIcon.className = `fas ${state.isPlaying ? 'fa-pause' : 'fa-play'} text-base ml-0.5`;
-                    }
-
-                    const cardEq = document.getElementById(`card-eq-${epKey}`);
-                    if (cardEq) {
-                        if (state.isPlaying) cardEq.classList.remove('hidden');
-                        else cardEq.classList.add('hidden');
-                    }
-
-                    // Update playlist active item styling in card
-                    const tracks = state.queue;
-                    tracks.forEach((_, idx) => {
-                        const itemEl = document.getElementById(`track-item-${epKey}-${idx}`);
-                        const btnEl = document.getElementById(`track-playbtn-${epKey}-${idx}`);
-                        if (itemEl && btnEl) {
-                            if (idx === state.currentIndex) {
-                                itemEl.className = 'track-row-hover flex items-center justify-between p-2 rounded-lg border cursor-pointer transition-all bg-purple-100/70 border-purple-300';
-                                btnEl.className = 'w-7 h-7 rounded-full bg-purple-600 text-white flex items-center justify-center transition-colors text-xs shadow-sm';
-                                btnEl.innerHTML = `<i class="fas ${state.isPlaying ? 'fa-pause' : 'fa-play'} text-[10px]"></i>`;
-                            } else {
-                                itemEl.className = 'track-row-hover flex items-center justify-between p-2 rounded-lg border border-transparent cursor-pointer transition-all bg-gray-50/70';
-                                btnEl.className = 'w-7 h-7 rounded-full bg-purple-100 hover:bg-purple-600 text-purple-700 hover:text-white flex items-center justify-center transition-colors text-xs';
-                                btnEl.innerHTML = `<i class="fas fa-play text-[10px] ml-0.5"></i>`;
-                            }
-                        }
-                    });
+                    if (cCover) cCover.src = track.cover;
+                    if (cTitle) cTitle.textContent = track.title;
+                    if (cArtist) cArtist.textContent = track.artist;
+                    if (cPlayIcon) cPlayIcon.className = `fas ${state.isPlaying ? 'fa-pause' : 'fa-play'} text-xs ml-0.5`;
                 }
+            }
 
-                // If queue drawer is open, refresh it
-                const drawer = document.getElementById('musicQueueDrawer');
-                if (drawer && !drawer.classList.contains('hidden')) {
-                    renderQueueDrawer();
-                }
+            function playIndex(idx) {
+                state.currentIndex = idx;
+                playCurrent();
             }
 
             return {
                 playFromEndpoint,
-                playTrackIndex,
-                playTrackIndexFromDrawer,
                 togglePlay,
-                prev,
                 next,
+                prev,
                 handleCardSeek,
                 handleMiniBarClick,
                 setVolume,
                 toggleMute,
-                showMiniPlayer,
                 closeMiniPlayer,
                 toggleQueueDrawer,
-                switchViewTab
+                playIndex
             };
         })();
 
         window.MusicPlayer = MusicPlayer;
 
-        window.toggleEndpoint = function(catIndex, endpointIndex) {
-            const el = document.getElementById(`endpoint-${catIndex}-${endpointIndex}`);
-            if (el) el.classList.toggle('open');
-        };
+        // ==================== STATS & HELPER UTILITIES ====================
+        function initClientStats() {
+            window.clientMetrics = {
+                ip: 'Mendeteksi...',
+                battery: 'Mendeteksi...',
+                serverTime: new Date().toLocaleTimeString('id-ID', { hour12: false }) + ' WIB',
+                baseUrl: window.location.origin
+            };
 
-        window.clearResponse = function(catIndex, endpointIndex) {
-            const form = document.getElementById(`form-${catIndex}-${endpointIndex}`);
-            const respDiv = document.getElementById(`response-${catIndex}-${endpointIndex}`);
-            if (form) {
-                form.querySelectorAll('input[type="text"], input[type="number"], select').forEach(inp => {
-                    if (inp.tagName === 'SELECT') inp.selectedIndex = 0;
-                    else inp.value = '';
+            // Fetch Public IP
+            fetch('https://api.ipify.org?format=json')
+                .then(r => r.json())
+                .then(d => {
+                    window.clientMetrics.ip = d.ip;
+                    const el = document.getElementById('dispIpUser');
+                    if (el) el.textContent = d.ip;
+                })
+                .catch(() => {
+                    window.clientMetrics.ip = '127.0.0.1';
                 });
-                form.querySelectorAll('input[type="file"]').forEach(inp => {
-                    inp.value = '';
-                    const name = inp.name;
-                    const info = document.getElementById(`file-info-${catIndex}-${endpointIndex}-${name}`);
-                    if (info) { info.classList.add('hidden'); info.innerHTML = ''; }
-                });
-            }
-            if (respDiv) {
-                respDiv.classList.add('hidden');
-            }
-            const item = originalCategories[catIndex]?.items[endpointIndex];
-            if (item && item.method === 'GET') updateRequestUrl(catIndex, endpointIndex);
-            showToast('Form cleared', 'info');
-        };
 
-        window.copyResponse = function(catIndex, endpointIndex) {
-            const text = document.getElementById(`response-content-${catIndex}-${endpointIndex}`)?.innerText;
-            if (text) navigator.clipboard.writeText(text).then(() => showToast('Copied!', 'success'));
-        };
-
-        window.handleFileSelect = function(catIndex, endpointIndex, paramName, input) {
-            const info = document.getElementById(`file-info-${catIndex}-${endpointIndex}-${paramName}`);
-            if (input.files.length) {
-                const file = input.files[0];
-                info.innerHTML = `📎 ${file.name} (${formatFileSize(file.size)})`;
-                info.classList.remove('hidden');
+            // Battery API
+            if ('getBattery' in navigator) {
+                navigator.getBattery().then(batt => {
+                    window.clientMetrics.battery = Math.round(batt.level * 100) + '%';
+                    const el = document.getElementById('dispBattery');
+                    if (el) el.textContent = window.clientMetrics.battery;
+                }).catch(() => {});
+            } else {
+                window.clientMetrics.battery = 'Tidak didukung';
             }
-        };
 
-        function formatFileSize(bytes) {
-            if (bytes === 0) return '0 Bytes';
-            const k = 1024;
-            const sizes = ['Bytes','KB','MB','GB'];
-            const i = Math.floor(Math.log(bytes)/Math.log(k));
-            return parseFloat((bytes/Math.pow(k,i)).toFixed(2)) + ' ' + sizes[i];
+            // Real-time Clock Update
+            setInterval(() => {
+                window.clientMetrics.serverTime = new Date().toLocaleTimeString('id-ID', { hour12: false }) + ' WIB';
+                const el = document.getElementById('dispServerTime');
+                if (el) el.textContent = window.clientMetrics.serverTime;
+            }, 1000);
+        }
+
+        function formatDuration(sec) {
+            if (!sec || isNaN(sec)) return "00:30";
+            const m = Math.floor(sec / 60);
+            const s = Math.floor(sec % 60);
+            return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+        }
+
+        function copyTextToClipboard(text, successMsg = 'Teks berhasil disalin') {
+            if (!text) return;
+            navigator.clipboard.writeText(text).then(() => {
+                showToast(successMsg, 'success');
+            }).catch(() => {
+                showToast('Gagal menyalin teks', 'error');
+            });
         }
 
         function showToast(msg, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+
             const toast = document.createElement('div');
-            toast.className = `toast show`;
-            const icon = type === 'success' ? 'fa-check-circle text-green-600' : type === 'error' ? 'fa-exclamation-circle text-red-600' : 'fa-info-circle text-blue-600';
-            toast.innerHTML = `<i class="fas ${icon} mr-2"></i>${msg}`;
-            document.getElementById('toastContainer').appendChild(toast);
-            setTimeout(() => toast.remove(), 3000);
+            const icon = type === 'success' ? 'fa-check-circle text-emerald-600' : type === 'error' ? 'fa-triangle-exclamation text-rose-600' : 'fa-circle-info text-blue-600';
+            
+            toast.className = 'toast show px-4 py-2.5 rounded-xl bg-white border border-slate-200 shadow-lg text-xs font-semibold text-slate-800 flex items-center gap-2 pointer-events-auto';
+            toast.innerHTML = `<i class="fas ${icon}"></i> <span>${msg}</span>`;
+
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 2500);
         }
 
-        window.showToast = showToast;
-        
-        // Data asli untuk dashboard
-        window.appData = {
-            ip: 'Memuat...',
-            battery: 'Memuat...',
-            timeServer: new Date().toLocaleTimeString('id-ID', { hour12: false }) + ' WIB'
-        };
-
-        // Ambil IP publik pengguna
-        fetch('https://api.ipify.org?format=json')
-            .then(res => res.json())
-            .then(data => {
-                window.appData.ip = data.ip;
-                if (currentView === 'dashboard') render();
-            })
-            .catch(() => {
-                window.appData.ip = 'Tidak diketahui';
-                if (currentView === 'dashboard') render();
-            });
-
-        // Ambil status baterai jika tersedia
-        if ('getBattery' in navigator) {
-            navigator.getBattery().then(battery => {
-                window.appData.battery = Math.round(battery.level * 100) + '%';
-                if (currentView === 'dashboard') render();
-            });
-        } else {
-            window.appData.battery = 'Tidak didukung';
-        }
-
-        // Perbarui waktu setiap detik
-        setInterval(() => {
-            if (currentView === 'dashboard') {
-                window.appData.timeServer = new Date().toLocaleTimeString('id-ID', { hour12: false }) + ' WIB';
-                render();
-            }
-        }, 1000);        
-
-        function attachEventListeners() {
-            // global listeners
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
         }
     </script>
 </body>
