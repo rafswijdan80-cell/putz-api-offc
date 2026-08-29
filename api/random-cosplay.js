@@ -57,12 +57,7 @@ module.exports = {
 
     try {
       const { buffer, contentType } = await getRandomImageBuffer();
-
-      res.writeHead(200, {
-        "Content-Type": contentType,
-        "Content-Length": buffer.length,
-      });
-      res.end(buffer);
+      res.type(contentType || "image/jpeg").send(buffer);
     } catch (e) {
       res.status(500).json({
         status: false,

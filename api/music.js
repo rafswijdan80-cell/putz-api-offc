@@ -462,7 +462,7 @@ module.exports = [
       apikey: { type: "string", example: "ptz", required: true },
       query: { type: "string", example: "Alan Walker Faded", required: true }
     },
-    path: "/api/music/search",
+    path: "/music/search",
     method: "ALL",
     async run(req, res) {
       const query = req.query || {};
@@ -495,7 +495,7 @@ module.exports = [
       apikey: { type: "string", example: "ptz", required: true },
       query: { type: "string", example: "Alan Walker", required: true }
     },
-    path: "/api/music/dj-search",
+    path: "/music/dj-search",
     method: "GET",
     async run(req, res) {
       const { apikey, query, q } = req.query;
@@ -523,7 +523,7 @@ module.exports = [
       apikey: { type: "string", example: "ptz", required: true },
       query: { type: "string", example: "Alan Walker", required: true }
     },
-    path: "/api/music/artist",
+    path: "/music/artist",
     method: "GET",
     async run(req, res) {
       const { apikey, query, q } = req.query;
@@ -551,7 +551,7 @@ module.exports = [
       apikey: { type: "string", example: "ptz", required: true },
       query: { type: "string", example: "Different World", required: true }
     },
-    path: "/api/music/album",
+    path: "/music/album",
     method: "GET",
     async run(req, res) {
       const { apikey, query, q } = req.query;
@@ -579,7 +579,7 @@ module.exports = [
       apikey: { type: "string", example: "ptz", required: true },
       query: { type: "string", example: "Faded", required: true }
     },
-    path: "/api/music/track",
+    path: "/music/track",
     method: "GET",
     async run(req, res) {
       const { apikey, query, q } = req.query;
@@ -607,7 +607,7 @@ module.exports = [
       apikey: { type: "string", example: "ptz", required: true },
       query: { type: "string", example: "Alan Walker Faded", required: true }
     },
-    path: "/api/music/lyrics",
+    path: "/music/lyrics",
     method: "GET",
     async run(req, res) {
       const { apikey, query, q } = req.query;
@@ -635,7 +635,7 @@ module.exports = [
       apikey: { type: "string", example: "ptz", required: true },
       query: { type: "string", example: "Top Hits 2024", required: true }
     },
-    path: "/api/music/playlist",
+    path: "/music/playlist",
     method: "GET",
     async run(req, res) {
       const { apikey, query, q } = req.query;
@@ -663,7 +663,7 @@ module.exports = [
       apikey: { type: "string", example: "ptz", required: true },
       query: { type: "string", example: "Alan Walker Faded", required: true }
     },
-    path: "/api/music/detail",
+    path: "/music/detail",
     method: "GET",
     async run(req, res) {
       const { apikey, query, q } = req.query;
@@ -691,7 +691,7 @@ module.exports = [
       apikey: { type: "string", example: "ptz", required: true },
       query: { type: "string", example: "Alan Walker Faded", required: true }
     },
-    path: "/api/music/video",
+    path: "/music/video",
     method: "GET",
     async run(req, res) {
       const { apikey, query, q } = req.query;
@@ -718,7 +718,7 @@ module.exports = [
     parameters: {
       apikey: { type: "string", example: "ptz", required: true }
     },
-    path: "/api/music/trending",
+    path: "/music/trending",
     method: "GET",
     async run(req, res) {
       const { apikey } = req.query;

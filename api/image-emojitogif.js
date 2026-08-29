@@ -26,11 +26,7 @@ module.exports = {
       const code = encodeEmoji(emoji);
       const buffer = await global.getBuffer(`https://fonts.gstatic.com/s/e/notoemoji/latest/${code}/512.webp`);
       
-      res.writeHead(200, {
-        'Content-Type': 'image/webp',
-        'Content-Length': buffer.length
-      });
-      res.end(buffer);
+      res.type('image/webp').send(buffer);
     } catch (error) {
       res.status(500).json({ status: false, error: error.message });
     }

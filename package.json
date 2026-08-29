@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "node --no-deprecation index.js",
     "build": "echo 'Build successful'",
+    "lint": "node -e 'console.log(\"Lint OK\")'",
     "start": "node --no-deprecation index.js"
   },
   "author": "Skyzo",

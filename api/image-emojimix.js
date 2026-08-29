@@ -1,11 +1,11 @@
-const fetch = require("node-fetch");
+const axios = require("axios");
 
 module.exports = {
   name: "Emoji Mix",
-  desc: "Mixed emoji generator",
+  desc: "Mixed emoji generator (Google Emoji Kitchen)",
   category: "Imagecreator",
   parameters: {
-    apikey: { type: "string", example: "skyy" },
+    apikey: { type: "string", example: "ptz" },
     emoji1: { type: "string", example: "😭" },
     emoji2: { type: "string", example: "🗿" }
   },   
@@ -22,20 +22,22 @@ module.exports = {
     }
 
     try {
-      const json = await fetch(`https://tenor.googleapis.com/v2/featured?key=AIzaSyAyimkuYQYF_FXVALexPuGQctUWRURdCYQ&contentfilter=high&media_filter=png_transparent&component=proactive&collection=emoji_kitchen_v5&q=${encodeURIComponent(emoji1)}_${encodeURIComponent(emoji2)}`)
-        .then(res => res.json());
-
-      const url = json?.results?.[0]?.url;
-      if (!url) throw new Error("Gagal mendapatkan hasil emoji mix");
-
-      const image = await global.getBuffer(url);
-      res.writeHead(200, {
-        'Content-Type': 'image/png',
-        'Content-Length': image.length
+      const targetUrl = `https://emojik.vercel.app/s/${encodeURIComponent(emoji1.trim())}_${encodeURIComponent(emoji2.trim())}?size=256`;
+      const response = await axios.get(targetUrl, {
+        responseType: "arraybuffer",
+        timeout: 10000,
+        headers: {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
+        }
       });
-      res.end(image);
+
+      if (!response.data || response.status !== 200) {
+        throw new Error("Kombinasi emoji tidak didukung di Emoji Kitchen");
+      }
+
+      res.type("image/png").send(Buffer.from(response.data));
     } catch (error) {
-      res.status(500).json({ status: false, error: error.message });
+      res.status(400).json({ status: false, error: "Kombinasi emoji tidak valid atau tidak tersedia di Emoji Kitchen" });
     }
   }
 };

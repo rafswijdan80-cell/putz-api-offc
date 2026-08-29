@@ -78,12 +78,7 @@ module.exports = [
         const buffer = await global.getBuffer(url);
         const image = await transformBufferToAnime(buffer, "ghibli");
 
-        res.writeHead(200, {
-          "Content-Type": "image/png",
-          "Content-Length": image.length
-        });
-        return res.end(image);
-
+        res.type("image/png").send(image);
       } catch (e) {
         return res.status(500).json({ status: false, error: e.message });
       }

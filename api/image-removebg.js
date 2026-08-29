@@ -57,13 +57,7 @@ module.exports = {
         return res.json({ status: false, error: image?.error || "Gagal remove background" });
       }
 
-      res.writeHead(200, {
-        "Content-Type": "image/png",
-        "Content-Length": image.length
-      });
-      
-      return res.end(image);
-
+      res.type("image/png").send(image);
     } catch (e) {
       res.status(500).json({ status: false, error: e.message });
     }

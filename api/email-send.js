@@ -15,6 +15,7 @@ async function handleSendEmail(req, res) {
   if (!apikey || (!validKeyList.includes(apikey.trim()) && apikey.trim().toLowerCase() !== "ptz" && apikey.trim().toLowerCase() !== "putz")) {
     return res.status(401).json({
       status: false,
+      creator: "PutzOfficial",
       message: "API Key tidak valid atau belum diisi (contoh: ?apikey=ptz)"
     });
   }
@@ -22,6 +23,7 @@ async function handleSendEmail(req, res) {
   if (!email) {
     return res.status(400).json({
       status: false,
+      creator: "PutzOfficial",
       message: "Parameter 'email' wajib diisi (contoh: ?email=user@gmail.com)"
     });
   }
@@ -29,17 +31,19 @@ async function handleSendEmail(req, res) {
   if (!validateEmail(email)) {
     return res.status(400).json({
       status: false,
+      creator: "PutzOfficial",
       message: `Format alamat email tidak valid: '${email}'`
     });
   }
 
   try {
+    // Provider: QSR API
     const response = await axios.get("https://api.qsr.web.id/alight/send", {
       params: {
         apikey: "qsr",
         email: email
       },
-      timeout: 25000,
+      timeout: 20000,
       headers: {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
       }
@@ -48,60 +52,37 @@ async function handleSendEmail(req, res) {
     const data = response.data || {};
     const rawResult = String(data.result || data.message || "");
 
-    // Cek jika upstream API mengirim status false
-    if (data.status === false || rawResult.toLowerCase().includes("error")) {
-      return res.status(502).json({
+    if (data.status === false || rawResult.toLowerCase().includes("error") || rawResult.toLowerCase().includes("gagal")) {
+      return res.status(400).json({
         status: false,
         creator: "PutzOfficial",
-        message: data.message || data.error || "Gagal mengirim link verifikasi dari upstream Alight Motion."
+        provider: "QSR",
+        message: data.message || data.error || "Gagal mengirim link verifikasi dari provider QSR"
       });
     }
 
-    return res.json({
+    return res.status(200).json({
       status: true,
       creator: "PutzOfficial",
-      message: data.message || "Permintaan link verifikasi Alight Motion Premium berhasil dikirim!",
-      result: data.data || {
-        email: email,
-        status: "sent",
-        note: "Silakan periksa folder inbox atau spam pada email Anda."
-      }
+      provider: "QSR",
+      message: data.message || "Tautan verifikasi telah dikirim ke email",
+      email: email,
+      result: data.data || data
     });
   } catch (error) {
-    // Coba fallback ke modul lokal jika network request gagal
-    try {
-      const AmPrem = require("amprem");
-      const fbRes = await AmPrem.sendLink(email);
-      const fbStr = String(typeof fbRes === "object" ? (fbRes.message || fbRes.result || "") : fbRes);
-
-      if (fbStr.includes("error code: 1033") || fbStr.toLowerCase().includes("error")) {
-        return res.status(502).json({
-          status: false,
-          message: "Layanan server Alight Motion sedang dalam pemeliharaan (Upstream Error 1033). Silakan coba lagi nanti."
-        });
-      }
-
-      return res.json({
-        status: true,
-        message: "Permintaan link verifikasi Alight Motion Premium berhasil dikirim!",
-        result: {
-          email: email,
-          status: "sent",
-          note: "Silakan periksa folder inbox atau spam pada email Anda."
-        }
-      });
-    } catch (_) {
-      return res.status(500).json({
-        status: false,
-        message: "Terjadi kesalahan saat memproses pengiriman email Alight Motion."
-      });
-    }
+    const errorMsg = error.response?.data?.message || error.response?.data?.error || error.message;
+    return res.status(502).json({
+      status: false,
+      creator: "PutzOfficial",
+      provider: "QSR",
+      message: `Provider QSR error: ${errorMsg}`
+    });
   }
 }
 
 module.exports = {
-  name: "Alight Motion Send Email",
-  desc: "Mengirim permintaan email / magic link Alight Motion Premium",
+  name: "Alight Motion Send Email (QSR)",
+  desc: "Mengirim permintaan email / magic link Alight Motion Premium menggunakan provider QSR",
   category: "Alight Motion",
   parameters: {
     apikey: { type: "string", example: "ptz" },

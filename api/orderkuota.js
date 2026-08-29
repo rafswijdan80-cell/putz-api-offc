@@ -568,11 +568,11 @@ module.exports = [
       token: { type: "string", example: "2722335:DTF9InW3MUP7jwfSrA5suE06NZhkx8BX" },
       amount: { type: "string", example: "10000" }
     },
-    path: "/api/orderkuota",
+    path: "/orderkuota",
     run: orderKuotaMainDispatcher
   },
 
-  // 2. Action Sub-Endpoint: GET /api/orderkuota/getotp
+  // 2. Action Sub-Endpoint: GET /orderkuota/getotp
   {
     name: "OrderKuota - Get OTP (Tahap 1)",
     desc: "Request OTP Login OrderKuota ke nomor akun yang terdaftar",
@@ -582,11 +582,11 @@ module.exports = [
       username: { type: "string", example: "user123" },
       password: { type: "string", example: "pass123" }
     },
-    path: "/api/orderkuota/getotp",
+    path: "/orderkuota/getotp",
     run: handleGetOtp
   },
 
-  // 3. Action Sub-Endpoint: GET /api/orderkuota/gettoken
+  // 3. Action Sub-Endpoint: GET /orderkuota/gettoken
   {
     name: "OrderKuota - Get Token (Tahap 2)",
     desc: "Verifikasi OTP dan dapatkan Auth Token OrderKuota",
@@ -596,11 +596,11 @@ module.exports = [
       username: { type: "string", example: "user123" },
       otp: { type: "string", example: "123456" }
     },
-    path: "/api/orderkuota/gettoken",
+    path: "/orderkuota/gettoken",
     run: handleGetToken
   },
 
-  // 4. Action Sub-Endpoint: GET /api/orderkuota/createpayment
+  // 4. Action Sub-Endpoint: GET /orderkuota/createpayment
   {
     name: "OrderKuota - Create Payment (Dynamic QRIS)",
     desc: "Generate pembayaran QRIS Dinamis OrderKuota dengan upload gambar ke Pixhost/Tmp.ninja/Catbox",
@@ -611,11 +611,11 @@ module.exports = [
       token: { type: "string", example: "2722335:DTF9InW3MUP7jwfSrA5suE06NZhkx8BX" },
       amount: { type: "string", example: "10000" }
     },
-    path: "/api/orderkuota/createpayment",
+    path: "/orderkuota/createpayment",
     run: handleCreatePayment
   },
 
-  // 5. Action Sub-Endpoint: GET /api/orderkuota/mutasiqr
+  // 5. Action Sub-Endpoint: GET /orderkuota/mutasiqr
   {
     name: "OrderKuota - Cek Mutasi QRIS",
     desc: "Cek riwayat mutasi pembayaran QRIS OrderKuota",
@@ -625,7 +625,7 @@ module.exports = [
       username: { type: "string", example: "user123" },
       token: { type: "string", example: "2722335:DTF9InW3MUP7jwfSrA5suE06NZhkx8BX" }
     },
-    path: "/api/orderkuota/mutasiqr",
+    path: "/orderkuota/mutasiqr",
     run: handleMutasiQr
   }
 ];

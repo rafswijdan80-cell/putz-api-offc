@@ -33,16 +33,43 @@ app.use(cors());
 
 global.getBuffer = async (url, options = {}) => {
   try {
-    const res = await axios({ method: 'get', url, headers: { 'DNT': 1, 'Upgrade-Insecure-Request': 1 }, ...options, responseType: 'arraybuffer' });
-    return res.data;
-  } catch (err) { return err; }
+    if (!url || typeof url !== 'string' || !url.startsWith('http')) {
+      throw new Error("Invalid URL for getBuffer");
+    }
+    const res = await axios({
+      method: 'get',
+      url,
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+        'DNT': '1',
+        'Upgrade-Insecure-Request': '1'
+      },
+      ...options,
+      responseType: 'arraybuffer'
+    });
+    return Buffer.from(res.data);
+  } catch (err) {
+    throw new Error(err.response?.data ? String(err.response.data).slice(0, 150) : err.message);
+  }
 };
 
 global.fetchJson = async (url, options = {}) => {
   try {
-    const res = await axios({ method: 'GET', url, headers: { 'User-Agent': 'Mozilla/5.0' }, ...options });
+    if (!url || typeof url !== 'string' || !url.startsWith('http')) {
+      throw new Error("Invalid URL for fetchJson");
+    }
+    const res = await axios({
+      method: 'GET',
+      url,
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
+      },
+      ...options
+    });
     return res.data;
-  } catch (err) { return err; }
+  } catch (err) {
+    throw new Error(err.response?.data ? (typeof err.response.data === 'object' ? JSON.stringify(err.response.data) : String(err.response.data).slice(0, 150)) : err.message);
+  }
 };
 
 const settings = {
@@ -147,21 +174,24 @@ const register = (ep, file) => {
     };
 
     // Register main path and prefix variant (/api/... and /...)
-    const pathsToRegister = new Set([cleanPath]);
-    if (cleanPath.startsWith('/api/')) {
-      pathsToRegister.add(cleanPath.replace(/^\/api/, ''));
+    let norm = cleanPath.startsWith('/') ? cleanPath : `/${cleanPath}`;
+    const pathsToRegister = new Set();
+    pathsToRegister.add(norm);
+    if (norm.startsWith('/api/')) {
+      pathsToRegister.add(norm.replace(/^\/api/, ''));
+    } else if (norm.startsWith('/api')) {
+      const stripped = norm.replace(/^\/api/, '');
+      if (stripped) {
+        pathsToRegister.add(stripped.startsWith('/') ? stripped : `/${stripped}`);
+        pathsToRegister.add(`/api/${stripped.replace(/^\//, '')}`);
+      }
     } else {
-      pathsToRegister.add('/api' + cleanPath);
+      pathsToRegister.add('/api' + norm);
     }
 
     pathsToRegister.forEach(p => {
-      if (method === 'POST') {
-        app.post(p, multerHandler, handler);
-      } else if (method === 'GET') {
-        app.get(p, handler);
-      } else {
-        app.all(p, multerHandler, handler);
-      }
+      // Support both GET and POST or ALL for maximum compatibility
+      app.all(p, multerHandler, handler);
     });
 
     if (!rawEndpoints[ep.category]) rawEndpoints[ep.category] = [];
@@ -511,15 +541,20 @@ app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'src/docs.html'));
 });
 
-// 404 Handler untuk request API atau umum
+app.get('/docs', (req, res) => {
+  res.sendFile(path.join(__dirname, 'src/docs.html'));
+});
+
+// 404 Handler untuk request API atau umum (Selalu return JSON kecuali root docs)
 app.use((req, res) => {
-  if (req.path.startsWith('/api') || req.xhr || req.headers.accept?.includes('application/json') || req.headers['content-type']?.includes('application/json')) {
-    return res.status(404).json({
-      status: false,
-      message: `Endpoint ${req.method} ${req.path} tidak ditemukan.`
-    });
+  if (req.path === '/' || req.path === '/docs') {
+    return res.sendFile(path.join(__dirname, 'src/docs.html'));
   }
-  res.status(404).sendFile(path.join(__dirname, 'src/docs.html'));
+  return res.status(404).json({
+    status: false,
+    creator: settings.apiSettings.creator || "PutzOfficial",
+    message: `Endpoint ${req.method} ${req.path} tidak ditemukan. Silakan periksa daftar endpoint di dokumentasi.`
+  });
 });
 
 // Global Error Handler

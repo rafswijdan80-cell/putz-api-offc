@@ -109,12 +109,7 @@ module.exports = [
       const buffer = await getBuffer(url);
       const image = await ezRemoveZombieAI(buffer, path.basename(url));
 
-      res.writeHead(200, {
-        "Content-Type": "image/png",
-        "Content-Length": image.length
-      });
-      return res.end(image);
-
+      res.type("image/png").send(image);
     } catch (e) {
       return res.status(500).json({
         status: false,

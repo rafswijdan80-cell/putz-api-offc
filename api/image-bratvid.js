@@ -20,15 +20,9 @@ module.exports = {
       }
 
       const buffer = await global.getBuffer(`https://api.siputzx.my.id/api/m/brat?text=${encodeURIComponent(text)}&isAnimated=true&delay=500`);
-
-      res.writeHead(200, {
-        'Content-Type': 'image/gif',
-        'Content-Length': buffer.length,
-      });
-      res.end(buffer);
-      
+      res.type('image/gif').send(buffer);
     } catch (error) {
-      res.status(500).send(`Error: ${error.message}`);
+      res.status(500).json({ status: false, error: error.message });
     }
   }
 };
